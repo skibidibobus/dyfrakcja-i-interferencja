@@ -1351,24 +1351,92 @@
         <text x="408" y="164" fill="#94a3b8" font-size="12">Szkło (n ≈ 1,50 &gt; n_lodu)</text>
 
         <!-- Rays right -->
-        <line x1="590" y1="38" x2="615" y2="72" stroke="#f87171" stroke-width="2"/>
-        <line x1="615" y1="72" x2="640" y2="38" stroke="#f87171" stroke-width="2"/>
-        <circle cx="615" cy="72" r="4.5" fill="#f87171"/>
-        <text x="646" y="54" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1 &lt; 1,30)</text>
-        <line x1="615" y1="72" x2="635" y2="144" stroke="#f87171" stroke-width="2"/>
-        <line x1="635" y1="144" x2="655" y2="72" stroke="#f87171" stroke-width="2"/>
-        <line x1="655" y1="72" x2="680" y2="38" stroke="#f87171" stroke-width="2"/>
-        <circle cx="635" cy="144" r="4.5" fill="#f87171"/>
-        <text x="643" y="162" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1,30 &lt; 1,5)</text>
+        <line x1="575" y1="38" x2="600" y2="72" stroke="#f87171" stroke-width="2"/>
+        <line x1="600" y1="72" x2="625" y2="38" stroke="#f87171" stroke-width="2"/>
+        <circle cx="600" cy="72" r="4.5" fill="#f87171"/>
+        <text x="630" y="54" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1 &lt; 1,30)</text>
+        <line x1="600" y1="72" x2="620" y2="144" stroke="#f87171" stroke-width="2"/>
+        <line x1="620" y1="144" x2="640" y2="72" stroke="#f87171" stroke-width="2"/>
+        <line x1="640" y1="72" x2="665" y2="38" stroke="#f87171" stroke-width="2"/>
+        <circle cx="620" cy="144" r="4.5" fill="#f87171"/>
+        <text x="628" y="162" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1,30 &lt; 1,5)</text>
         <text x="570" y="198" fill="#f87171" font-size="12.5" font-weight="700" text-anchor="middle">WYGASZENIE („brak czerwieni”): 2ng = (m + 1/2)λ</text>
         <text x="570" y="218" fill="#cbd5e1" font-size="12" text-anchor="middle">g = (2m+1)λ / (4n)  →  g₁, 3g₁, 5g₁…</text>
       </svg>
     </div>
 
+    <div class="callout intuition">
+      <span class="callout-title">Rozkładamy to na czynniki pierwsze: skąd bierze się <span class="math">2ng</span>, czwórka w <span class="math"><span class="frac"><span>λ</span><span>4n</span></span></span> i dlaczego to to samo, co „przewrócenie fali”?</span>
+
+      <p style="margin:8px 0;"><strong>1. Skąd się bierze <span class="math">2ng</span>? (Dlaczego tam jest „2” i „n”?)</strong><br>
+      Drugi promień wchodzi do warstwy w dół (droga <span class="math">g</span>), odbija się od dna i wraca do góry (kolejna droga <span class="math">g</span>). W sumie w środku pokonuje dystans <strong><span class="math">2g</span></strong>.<br>
+      Ale w środku (w wodzie albo w lodzie) światło zwalnia <span class="math">n</span> razy, więc długość jego fali też <strong>kurczy się <span class="math">n</span> razy</strong>: <span class="math">λ<sub>środka</sub> = <span class="frac"><span>λ</span><span>n</span></span></span>.<br>
+      Ile całych fal zmieści się na tej drodze <span class="math">2g</span>? Dzielimy drogę przez długość fali w środku:</p>
+
+      <div class="formula-box" style="margin:10px 0;">
+        <span class="math">liczba fal w środku = <span class="frac"><span>2g</span><span>λ / n</span></span> = <span class="frac"><span>2 · n · g</span><span>λ</span></span></span>
+      </div>
+
+      <p style="margin:8px 0;">Dlatego wielkość <strong><span class="math">2ng</span></strong> nazywamy <em>drogą optyczną</em>: mówi nam po prostu, jakiemu kawałkowi fali <span class="math">λ</span> z powietrza odpowiada przejście tam i z powrotem przez warstwę.</p>
+
+      <p style="margin:12px 0 8px;"><strong>2. Skąd czwórka w mianowniku <span class="math">g<sub>1</sub> = <span class="frac"><span>λ</span><span>4n</span></span></span>?</strong><br>
+      Chcemy, żeby cała podróż tam i z powrotem (<span class="math">2ng</span>) trwała dokładnie <strong>pół długości fali</strong> (<span class="math"><span class="frac"><span>1</span><span>2</span></span>λ</span>):</p>
+      <ul style="margin:4px 0 10px; padding-left:22px;">
+        <li><span class="math">2 · n · g<sub>1</sub> = <span class="frac"><span>1</span><span>2</span></span> · λ</span> &nbsp;&nbsp;(dzielimy obie strony przez <span class="math">2n</span>) &nbsp;&nbsp;⇒&nbsp;&nbsp; <span class="math">g<sub>1</sub> = <span class="frac"><span>λ</span><span>4n</span></span></span>!</li>
+        <li>Intuicja: skoro tam i z powrotem ma być <strong>pół fali</strong>, to w jedną stronę (sama grubość warstwy) mieści się <strong>ćwierć fali</strong> (<span class="math"><span class="frac"><span>1</span><span>4</span></span></span> w dół + <span class="math"><span class="frac"><span>1</span><span>4</span></span></span> w górę = <span class="math"><span class="frac"><span>1</span><span>2</span></span></span>)!</li>
+        <li>Kolejne grubości to nieparzyste wielokrotności (<span class="math">3g<sub>1</sub>, 5g<sub>1</sub></span>), bo wtedy droga tam i z powrotem wynosi <span class="math">1,5λ</span>, <span class="math">2,5λ</span> itd. (zawsze „całe fale + jeszcze pół fali”). Natomiast dla <span class="math">2g<sub>1</sub></span> droga to <span class="math">1λ</span> (pełna fala, zero przesunięcia).</li>
+      </ul>
+
+      <p style="margin:12px 0 8px;"><strong>3. Dlaczego „pół fali opóźnienia” = „przewrócenie fali do góry nogami”?</strong><br>
+      Jedna pełna fala <span class="math">λ</span> to jeden cały cykl: góra (grzbiet) + dół (dolina). Jeśli przesuniesz falę o <strong>pół długości fali (<span class="math"><span class="frac"><span>1</span><span>2</span></span>λ</span>)</strong>, to dokładnie pod grzbietem znajdzie się dolina, a pod doliną grzbiet — czyli dokładnie tak samo, jakbyś obrócił ją do góry nogami (skok fazy o <span class="math">π</span>)!</p>
+
+      <div class="lab-panel" style="margin:12px 0; padding:14px;">
+        <svg viewBox="0 0 720 140" role="img" aria-label="Dlaczego pół fali przesunięcia przewraca falę do góry nogami">
+          <text x="15" y="22" fill="#38bdf8" font-size="12.5" font-weight="700">Normalna fala:</text>
+          <line x1="150" y1="45" x2="690" y2="45" stroke="#334155" stroke-width="1"/>
+          <path d="M150,45 Q195,5 240,45 T330,45 T420,45 T510,45 T600,45 T690,45" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="195" y="18" fill="#38bdf8" font-size="11" text-anchor="middle">+ grzbiet</text>
+          <text x="285" y="75" fill="#38bdf8" font-size="11" text-anchor="middle">- dolina</text>
+
+          <text x="15" y="108" fill="#fbbf24" font-size="12.5" font-weight="700">Przesunięta o λ/2:</text>
+          <line x1="150" y1="108" x2="690" y2="108" stroke="#334155" stroke-width="1"/>
+          <path d="M150,108 Q195,148 240,108 T330,108 T420,108 T510,108 T600,108 T690,108" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="195" y="138" fill="#fbbf24" font-size="11" text-anchor="middle">- dolina</text>
+          <text x="285" y="90" fill="#fbbf24" font-size="11" text-anchor="middle">+ grzbiet</text>
+
+          <line x1="195" y1="26" x2="195" y2="122" stroke="#f87171" stroke-width="1.4" stroke-dasharray="3,3"/>
+          <text x="530" y="24" fill="#e2e8f0" font-size="12" font-weight="700">Przesunięcie o λ/2 ≡ skok o π (do góry nogami)</text>
+        </svg>
+      </div>
+
+      <p style="margin:10px 0 6px;"><strong>4. Gra w „przewracanie fali” (jak minus razy minus daje plus!):</strong></p>
+      <div class="table-wrap" style="margin:8px 0 0;">
+        <table class="clean-table" style="font-size:14.5px;">
+          <thead>
+            <tr><th>Zadanie</th><th>Przewrócenia przy odbiciu</th><th>Przewrócenie przez drogę <span class="math">2ng = <span class="frac"><span>1</span><span>2</span></span>λ</span></th><th>Efekt końcowy</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Zad. 3.13</strong><br>(błonka mydlana)</td>
+              <td>Promień 1: <strong>TAK (+π)</strong><br>Promień 2: brak</td>
+              <td>Promień 2: <strong>TAK (+λ/2)</strong></td>
+              <td>Oba promienie odwróciły się raz ⇒ są zgodne ⇒ <strong style="color:var(--emerald);">WZMOCNIENIE!</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Zad. 3.14</strong><br>(lód na szkle)</td>
+              <td>Promień 1: <strong>TAK (+π)</strong><br>Promień 2: <strong>TAK (+π)</strong><br><em>(znoszą się!)</em></td>
+              <td>Promień 2: <strong>TAK (+λ/2)</strong></td>
+              <td>Tylko jedno „extra” przewrócenie z drogi ⇒ przeciwfaza ⇒ <strong style="color:var(--crimson);">WYGASZENIE!</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="callout trap">
       <span class="callout-title">Zobacz jak pięknie łączą się Zadania 3.13 i 3.14!</span>
-      W <strong>Zad. 3.13</strong> pytają o <em>wzmocnienie</em> przy 1 skoku fazy, a w <strong>Zad. 3.14</strong> pytają o <em>wygaszenie</em> przy 2 skokach fazy. W obu przypadkach wychodzi dokładnie ten sam wzór:
-      <div class="formula-box highlight" style="margin:10px 0 2px; padding:10px;">
+      W <strong>Zad. 3.13</strong> pytają o <em>wzmocnienie</em> przy 1 skoku fazy, a w <strong>Zad. 3.14</strong> pytają o <em>wygaszenie</em> przy 2 skokach fazy. Dlatego w obu przypadkach wychodzi dokładnie ten sam wzór na <span class="math">g</span> — ale opisuje on zupełnie inne zjawisko!
+      <div class="formula-box highlight" style="margin:10px 0 2px; padding:12px;">
         <span class="math">g = <span class="frac"><span>(2m + 1) · λ</span><span>4 · n</span></span></span> &nbsp;dla <span class="math">m = 0, 1, 2…</span> &nbsp;czyli kolejno:&nbsp; <span class="math">g<sub>1</sub>, &nbsp;3g<sub>1</sub>, &nbsp;5g<sub>1</sub>…</span>
       </div>
     </div>
