@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rozdział 3: Dyfrakcja i interferencja światła — Wykład + 22 zadania</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-soft: #ede9df;
+    --border: #dfd9cc;
+    --border-strong: #c9c1b0;
+    --ink: #161b26;
+    --ink-muted: #4b5563;
+    --math-ink: #0f172a;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --callout-blue-title: #1d4ed8;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --callout-amber-title: #b45309;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --callout-emerald-title: #047857;
+    --crimson: #dc2626;
+    --crimson-soft: #fef2f2;
+    --callout-crimson-title: #b91c1c;
+    --formula-bg: #f8fafc;
+    --formula-border: #cbd5e1;
+    --formula-ink: #0f172a;
+    --formula-hl-bg: #ecfdf5;
+    --formula-hl-border: #6ee7b7;
+    --details-bg: #fafbfd;
+    --hint-title: #92400e;
+    --sol-title: #1e40af;
+    --ans-ink: #065f46;
+    --ans-border: #6ee7b7;
+    --err-ink: #991b1b;
+    --topbar-bg: rgba(246, 244, 239, 0.92);
+    --num-bg: #161b26;
+    --num-ink: #ffffff;
+    --filter-active-bg: #161b26;
+    --filter-active-ink: #ffffff;
+    --done-bg: linear-gradient(to bottom, #ffffff, #f2fbf6);
+    --done-border: #6ee7b7;
+    --banner-bg: linear-gradient(135deg, #eff6ff, #f8fafc);
+    --banner-border: #bfdbfe;
+    --banner-title: #1e3a8a;
+    --lab-bg: #0b101b;
+    --lab-border: #1e293b;
+    --lab-ink: #e2e8f0;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #080c14;
+    --surface: #111827;
+    --surface-soft: #1a2335;
+    --border: #233047;
+    --border-strong: #344663;
+    --ink: #f1f5f9;
+    --ink-muted: #a3b3c9;
+    --math-ink: #ffffff;
+    --blue: #60a5fa;
+    --blue-soft: rgba(59, 130, 246, 0.14);
+    --callout-blue-title: #93c5fd;
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.13);
+    --callout-amber-title: #fcd34d;
+    --emerald: #34d399;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --callout-emerald-title: #6ee7b7;
+    --crimson: #f87171;
+    --crimson-soft: rgba(239, 68, 68, 0.14);
+    --callout-crimson-title: #fca5a5;
+    --formula-bg: #0b1322;
+    --formula-border: #2a3e5e;
+    --formula-ink: #f8fafc;
+    --formula-hl-bg: rgba(16, 185, 129, 0.11);
+    --formula-hl-border: rgba(52, 211, 153, 0.48);
+    --details-bg: #0d1422;
+    --hint-title: #fcd34d;
+    --sol-title: #93c5fd;
+    --ans-ink: #6ee7b7;
+    --ans-border: rgba(52, 211, 153, 0.48);
+    --err-ink: #fca5a5;
+    --topbar-bg: rgba(8, 12, 20, 0.90);
+    --num-bg: #2563eb;
+    --num-ink: #ffffff;
+    --filter-active-bg: #2563eb;
+    --filter-active-ink: #ffffff;
+    --done-bg: linear-gradient(to bottom, #111827, #0d221c);
+    --done-border: rgba(52, 211, 153, 0.55);
+    --banner-bg: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(15, 23, 42, 0.9));
+    --banner-border: rgba(96, 165, 250, 0.38);
+    --banner-title: #93c5fd;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  [id] { scroll-margin-top: 86px; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 6px;
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--topbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1d4ed8, #0284c7);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .theme-btn:hover { background: var(--surface-soft); border-color: var(--blue); }
+  .progress-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .progress-bar-wrap {
+    width: 68px;
+    height: 7px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--emerald);
+    transition: width 0.25s ease;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--callout-blue-title);
+    background: var(--blue-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 37px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .hero p {
+    margin: 0 0 18px;
+    color: var(--ink-muted);
+    font-size: 17px;
+    max-width: 78ch;
+  }
+  .hero-roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .road-step {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    font-size: 14px;
+  }
+  .road-step strong { display: block; color: var(--ink); margin-bottom: 3px; }
+  .road-step span { color: var(--ink-muted); font-size: 13px; }
+
+  /* Section Headings */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 46px 0 18px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .section-title .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--num-bg);
+    color: var(--num-ink);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  /* Module Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .card h3 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    letter-spacing: -0.015em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tag-ref {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 3px 11px;
+    border-radius: 999px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 15px 18px;
+    margin: 16px 0;
+    border-left: 4px solid;
+    font-size: 15.5px;
+  }
+  .callout-title {
+    font-weight: 800;
+    margin-bottom: 5px;
+    display: block;
+  }
+  .callout.intuition { background: var(--blue-soft); border-color: var(--blue); }
+  .callout.intuition .callout-title { color: var(--callout-blue-title); }
+  .callout.trap { background: var(--amber-soft); border-color: var(--amber); }
+  .callout.trap .callout-title { color: var(--callout-amber-title); }
+  .callout.rule { background: var(--emerald-soft); border-color: var(--emerald); }
+  .callout.rule .callout-title { color: var(--callout-emerald-title); }
+  .callout.danger { background: var(--crimson-soft); border-color: var(--crimson); }
+  .callout.danger .callout-title { color: var(--callout-crimson-title); }
+
+  /* Math & Formulas (Enlarged & Crystal Clear) */
+  .formula-box {
+    background: var(--formula-bg);
+    border: 1.5px solid var(--formula-border);
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.9;
+    color: var(--formula-ink);
+    overflow-x: auto;
+  }
+  .formula-box.highlight {
+    background: var(--formula-hl-bg);
+    border-color: var(--formula-hl-border);
+  }
+  .formula-caption {
+    display: block;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  .math {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+    font-style: italic;
+    font-size: 1.12em;
+    letter-spacing: 0.012em;
+    color: var(--math-ink);
+  }
+  .formula-box .math {
+    font-size: 1em;
+    color: var(--formula-ink);
+  }
+  .math sub, .math sup {
+    font-size: 0.74em;
+    line-height: 0;
+  }
+  .rm { font-style: normal; font-weight: 600; }
+  .eq-nowrap {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .eq-line {
+    display: block;
+    white-space: nowrap;
+    margin: 6px 0;
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 5px;
+    font-size: 1em;
+    line-height: 1.2;
+  }
+  .frac > span:first-child {
+    border-bottom: 1.8px solid currentColor;
+    padding: 0 7px 3px;
+  }
+  .frac > span:last-child {
+    padding: 3px 7px 0;
+  }
+
+  /* Grids */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 14px 0;
+  }
+  @media (max-width: 780px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .card { padding: 20px 18px; }
+    .hero { padding: 22px 18px; }
+    .formula-box { font-size: 19px; padding: 14px 14px; }
+  }
+
+  /* Dark Optical Lab Panels */
+  .lab-panel {
+    background: var(--lab-bg);
+    border: 1px solid var(--lab-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    color: var(--lab-ink);
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  }
+  .lab-panel svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .lab-caption {
+    font-size: 13.5px;
+    color: #94a3b8;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* Simulators */
+  .sim-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sim-header h4 {
+    margin: 0;
+    font-size: 17.5px;
+    color: #f8fafc;
+  }
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .btn-preset {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-preset:hover { background: #334155; border-color: #60a5fa; }
+  .btn-preset.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+  .sim-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .control-item label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+  }
+  .control-item output, .control-item .val {
+    color: #38bdf8;
+    font-family: var(--font-mono);
+  }
+  .control-item input[type="range"] {
+    width: 100%;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  .seg-group {
+    display: flex;
+    gap: 6px;
+  }
+  .seg-btn {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .seg-btn.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #fff;
+  }
+  .sim-readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .readout-box {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .readout-box .k { font-size: 11.5px; color: #94a3b8; display: block; }
+  .readout-box .v { font-size: 16px; font-weight: 800; color: #f8fafc; font-family: var(--font-mono); }
+
+  canvas.sim-canvas {
+    width: 100%;
+    height: 290px;
+    display: block;
+    border-radius: 10px;
+    background: #060911;
+    border: 1px solid #1e293b;
+  }
+  canvas.sim-canvas-sm {
+    width: 100%;
+    height: 220px;
+    display: block;
+    border-radius: 10px;
+    background: #060911;
+    border: 1px solid #1e293b;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  table.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 15px;
+  }
+  table.clean-table th, table.clean-table td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    padding: 13px 16px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.clean-table th:last-child, table.clean-table td:last-child { border-right: none; }
+  table.clean-table tr:last-child td { border-bottom: none; }
+  table.clean-table th {
+    background: var(--surface-soft);
+    font-weight: 800;
+    color: var(--ink);
+  }
+  table.clean-table.formula-table td.formula-cell {
+    font-size: 19px;
+    line-height: 1.9;
+    min-width: 290px;
+    background: var(--formula-bg);
+  }
+
+  /* Task Filters & Controls */
+  .tasks-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .filter-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--blue); }
+  .filter-btn.active {
+    background: var(--filter-active-bg);
+    color: var(--filter-active-ink);
+    border-color: var(--filter-active-bg);
+  }
+  .bulk-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-outline {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--blue); }
+
+  /* Task Cards */
+  .task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s;
+  }
+  .task-card.done {
+    border-color: var(--done-border);
+    background: var(--done-bg);
+  }
+  .task-card.hidden { display: none; }
+  .task-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .task-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .task-badge {
+    background: var(--num-bg);
+    color: var(--num-ink);
+    font-weight: 800;
+    font-size: 14px;
+    padding: 4px 11px;
+    border-radius: 7px;
+  }
+  .task-badge.training {
+    background: #0284c7;
+  }
+  .training-banner {
+    background: var(--banner-bg);
+    border: 1.5px solid var(--banner-border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 30px 0 20px;
+  }
+  .training-banner h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    color: var(--banner-title);
+  }
+  .training-banner p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+  .task-cat {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--callout-blue-title);
+    background: var(--blue-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .done-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    cursor: pointer;
+    user-select: none;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+  .done-toggle input { accent-color: var(--emerald); width: 16px; height: 16px; cursor: pointer; }
+  .task-card.done .done-toggle {
+    color: var(--ans-ink);
+    background: var(--emerald-soft);
+    border-color: var(--ans-border);
+  }
+
+  .task-body { font-size: 16px; }
+  .task-body ol, .task-body ul { padding-left: 22px; margin: 10px 0; }
+  .task-body li { margin-bottom: 6px; }
+
+  /* Interactive P/F Tables */
+  .pf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+  }
+  .pf-table th, .pf-table td {
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    vertical-align: middle;
+  }
+  .pf-table th { background: var(--surface-soft); font-size: 13.5px; color: var(--ink); }
+  .pf-btn-cell { width: 112px; text-align: center; white-space: nowrap; }
+  .pf-btn {
+    width: 38px;
+    height: 34px;
+    margin: 0 2px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 7px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pf-btn:hover { border-color: var(--blue); }
+  .pf-btn.selected-correct { background: var(--emerald); border-color: var(--emerald); color: #052e16; }
+  .pf-btn.selected-wrong { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .pf-feedback {
+    display: none;
+    font-size: 13.5px;
+    margin-top: 7px;
+    padding: 7px 11px;
+    border-radius: 6px;
+  }
+  .pf-feedback.show { display: block; }
+  .pf-feedback.ok { background: var(--emerald-soft); color: var(--ans-ink); }
+  .pf-feedback.err { background: var(--crimson-soft); color: var(--err-ink); }
+
+  /* Native Details/Summary */
+  details.hint-box, details.sol-box {
+    margin-top: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  details.hint-box summary {
+    background: var(--amber-soft);
+    color: var(--hint-title);
+    padding: 11px 15px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+  }
+  details.sol-box summary {
+    background: var(--blue-soft);
+    color: var(--sol-title);
+    padding: 12px 15px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before {
+    content: "▸ ";
+    display: inline-block;
+    transition: transform 0.15s;
+    margin-right: 6px;
+  }
+  details[open] summary::before { transform: rotate(90deg); }
+  .details-content {
+    padding: 16px 20px;
+    background: var(--details-bg);
+    border-top: 1px solid var(--border);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .sol-step {
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .sol-step:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .ans-chip {
+    display: inline-block;
+    background: var(--emerald-soft);
+    color: var(--ans-ink);
+    border: 1px solid var(--ans-border);
+    font-weight: 800;
+    font-size: 16.5px;
+    padding: 3px 12px;
+    border-radius: 7px;
+    margin-top: 4px;
+  }
+  .ans-chip .math { color: var(--ans-ink); }
+
+  /* Quiz */
+  .quiz-q {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 17px 19px;
+    margin-bottom: 14px;
+    background: var(--surface-soft);
+  }
+  .quiz-q p { margin: 0 0 11px; font-weight: 700; }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+  .quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--ans-ink); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: var(--err-ink); }
+  .quiz-exp {
+    margin-top: 10px;
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .quiz-exp.show { display: block; }
+
+  .footer {
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-badge" aria-hidden="true">λ</span>
+      <span>Optyka Falowa — Rozdział 3</span>
+    </div>
+    <nav class="nav-links" aria-label="Nawigacja główna">
+      <a href="#wyklad">Wykład</a>
+      <a href="#symulator-siatki">Symulator</a>
+      <a href="#symulator-warstw">Warstwy</a>
+      <a href="#sciaga">Ściąga</a>
+      <a href="#zadania">Zbiór (3.1–3.14)</a>
+      <a href="#trening">Trening (D1–D8)</a>
+      <a href="#quiz">Mini-test</a>
+    </nav>
+    <div class="topbar-right">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Przełącz tryb jasny lub ciemny">☀️ Tryb jasny</button>
+      <div class="progress-pill" aria-live="polite">
+        <span id="progressText">Opanowane: 0 / 22</span>
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="hero-kicker">Przygotowanie do sprawdzianu • Poniedziałek</span>
+    <h1>Dyfrakcja i interferencja światła — od zera do 100% ze zbioru zadań</h1>
+    <p>
+      Wyobraź sobie, że siadamy przy stole z laserem, akwarium i bańką mydlaną. W tym rozdziale tak naprawdę kręcisz się wokół <strong>jednej głównej idei</strong>: kiedy dwie fale światła spotkają się w fazie (grzbiet z grzbietem), robi się jasno; kiedy w przeciwfazie (grzbiet z doliną), robi się ciemno. Cała reszta to czysta geometria z podstawówki i kilka pułapek, które zaraz rozbroimy.
+    </p>
+    <div class="hero-roadmap">
+      <div class="road-step">
+        <strong>1. Fala i spójność</strong>
+        <span>Czym różni się ugięcie od nakładania fal (Zad. 3.1)</span>
+      </div>
+      <div class="road-step">
+        <strong>2. Young i siatka</strong>
+        <span>Kiedy można przybliżyć sinus tangensem, a kiedy NIE (Zad. 3.2–3.10)</span>
+      </div>
+      <div class="road-step">
+        <strong>3. Siatka w wodzie</strong>
+        <span>Dlaczego w akwarium prążki uciekają do środka (Zad. 3.11–3.12)</span>
+      </div>
+      <div class="road-step">
+        <strong>4. Cienkie warstwy</strong>
+        <span>Kiedy odbicie odwraca falę o pół długości (Zad. 3.13–3.14)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CZĘŚĆ I: WYKŁAD -->
+  <h2 class="section-title" id="wyklad"><span class="num">I</span> Wykład: Całość zagadnień krok po kroku</h2>
+
+  <!-- MODUŁ 1 -->
+  <article class="card">
+    <h3>
+      <span>1. Światło jako fala — dyfrakcja, interferencja i spójność</span>
+      <span class="tag-ref">Podstawa do Zad. 3.1</span>
+    </h3>
+    <p>
+      Gdyby światło było tylko strumieniem malutkich kulek lecących po prostych, po przejściu przez dwie wąskie szczeliny zobaczyłbyś na ścianie dwa ostre paski. Tymczasem Thomas Young w 1801 r. zobaczył cały rząd jasnych i ciemnych prążków. To koronny dowód na <strong>falową naturę światła</strong> (światło jest falą elektromagnetyczną).
+    </p>
+
+    <div class="grid-2">
+      <div class="callout intuition">
+        <span class="callout-title">Dyfrakcja = ugięcie fali</span>
+        Fala przechodzi przez wąską szczelinę (porównywalną z jej długością lub małą) albo mija krawędź i <strong>rozlewa się na boki</strong>, tak jak fala morska wpływająca przez wąskie wejście do portu.
+      </div>
+      <div class="callout rule">
+        <span class="callout-title">Interferencja = nakładanie się fal</span>
+        Gdy w jednym miejscu spotykają się dwie fale, ich wychylenia się dodają. Mogą się <strong>wzmocnić</strong> (jasny prążek) albo <strong>wygasić</strong> (ciemny prążek).
+      </div>
+    </div>
+
+    <div class="callout trap">
+      <span class="callout-title">Pułapka #1 (Zad. 3.1 pkt 4): Co jest przyczyną, a co skutkiem?</span>
+      W doświadczeniu Younga i na siatce dyfrakcyjnej światło <strong>najpierw ugina się (dyfrakcja)</strong> na szczelinach, dzięki czemu fale mogą w ogóle trafić w te same miejsca za przesłoną i tam się nałożyć (interferencja). Dlatego zdanie „Następstwem interferencji jest zawsze dyfrakcja” jest <strong>FAŁSZYWE</strong>! (Ponadto w cienkich warstwach interferencja zachodzi bez dyfrakcji na szczelinach).
+    </div>
+
+    <p>
+      <strong>Spójność (koherencja) fal:</strong> Żeby jasne i ciemne prążki stały na ekranie w miejscu (nie migotały i nie rozmazały się w jednostajną plamę), spotykające się fale muszą być <strong>spójne</strong>. Co to znaczy? Muszą mieć:
+    </p>
+    <ul>
+      <li>tę samą częstotliwość (długość fali),</li>
+      <li><strong>stałą w czasie</strong> (czyli <em>niezależną od czasu</em>!) różnicę faz w każdym punkcie przestrzeni.</li>
+    </ul>
+
+    <div class="lab-panel">
+      <svg viewBox="0 0 760 220" role="img" aria-label="Porównanie interferencji konstruktywnej i destruktywnej">
+        <defs>
+          <marker id="arrBlue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+        <!-- Left panel: Constructive -->
+        <rect x="8" y="8" width="364" height="204" rx="10" fill="#111827" stroke="#1e293b"/>
+        <text x="190" y="30" fill="#34d399" font-size="14" font-weight="700" text-anchor="middle">WZMOCNIENIE (grzbiet + grzbiet)</text>
+        <text x="190" y="49" fill="#94a3b8" font-size="12" text-anchor="middle">Różnica dróg Δr = n · λ (n = 0, 1, 2…)</text>
+        <!-- Wave 1 -->
+        <path d="M28,85 Q53,60 78,85 T128,85 T178,85 T228,85" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="242" y="89" fill="#38bdf8" font-size="12">Fala 1</text>
+        <!-- Wave 2 -->
+        <path d="M28,125 Q53,100 78,125 T128,125 T178,125 T228,125" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+        <text x="242" y="129" fill="#a78bfa" font-size="12">Fala 2</text>
+        <!-- Sum -->
+        <path d="M28,175 Q53,132 78,175 T128,175 T178,175 T228,175" fill="none" stroke="#34d399" stroke-width="3"/>
+        <text x="242" y="179" fill="#34d399" font-size="12" font-weight="700">Suma = JASNO!</text>
+
+        <!-- Right panel: Destructive -->
+        <rect x="388" y="8" width="364" height="204" rx="10" fill="#111827" stroke="#1e293b"/>
+        <text x="570" y="30" fill="#f87171" font-size="14" font-weight="700" text-anchor="middle">WYGASZENIE (grzbiet + dolina)</text>
+        <text x="570" y="49" fill="#94a3b8" font-size="12" text-anchor="middle">Różnica dróg Δr = (n + 1/2) · λ</text>
+        <!-- Wave 1 -->
+        <path d="M408,85 Q433,60 458,85 T508,85 T558,85 T608,85" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+        <text x="622" y="89" fill="#38bdf8" font-size="12">Fala 1</text>
+        <!-- Wave 2 inverted -->
+        <path d="M408,125 Q433,150 458,125 T508,125 T558,125 T608,125" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+        <text x="622" y="129" fill="#a78bfa" font-size="12">Fala 2 (przesunięta)</text>
+        <!-- Sum flat -->
+        <line x1="408" y1="175" x2="608" y2="175" stroke="#f87171" stroke-width="3"/>
+        <text x="622" y="179" fill="#f87171" font-size="12" font-weight="700">Suma = CIEMNO</text>
+      </svg>
+      <div class="lab-caption">Zasada superpozycji: dwie fale w tej samej fazie podwajają amplitudę; przesunięte o pół długości fali znoszą się do zera.</div>
+    </div>
+  </article>
+
+  <!-- MODUŁ 2 -->
+  <article class="card">
+    <h3>
+      <span>2. Doświadczenie Thomasa Younga (dwie szczeliny)</span>
+      <span class="tag-ref">Podstawa do Zad. 3.1–3.3</span>
+    </h3>
+    <p>
+      Mamy dwie szczeliny w odległości <span class="math">d</span> od siebie oraz ekran w znacznie większej odległości <span class="math">x</span>. Promienie biegnące do tego samego punktu na ekranie (pod kątem <span class="math">α</span>) są prawie równoległe, ale dolny promień ma do przebycia o mały kawałek <span class="math">Δr</span> dłuższą drogę niż górny.
+    </p>
+
+    <div class="lab-panel">
+      <svg viewBox="0 0 760 280" role="img" aria-label="Geometria doświadczenia Younga z dwoma trójkątami prostokątnymi">
+        <!-- Slit barrier -->
+        <rect x="130" y="25" width="10" height="72" fill="#475569"/>
+        <rect x="130" y="113" width="10" height="54" fill="#475569"/>
+        <rect x="130" y="183" width="10" height="72" fill="#475569"/>
+        <!-- Slits center markers -->
+        <circle cx="135" cy="105" r="3" fill="#38bdf8"/>
+        <circle cx="135" cy="175" r="3" fill="#38bdf8"/>
+        <!-- d bracket -->
+        <line x1="95" y1="105" x2="95" y2="175" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="90" y1="105" x2="100" y2="105" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="90" y1="175" x2="100" y2="175" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="82" y="145" fill="#f8fafc" font-size="16" font-style="italic" text-anchor="end">d</text>
+
+        <!-- Incident light -->
+        <line x1="25" y1="105" x2="122" y2="105" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="25" y1="140" x2="122" y2="140" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="25" y1="175" x2="122" y2="175" stroke="#fbbf24" stroke-width="2"/>
+        <text x="30" y="92" fill="#fbbf24" font-size="13">światło λ</text>
+
+        <!-- Optical axis -->
+        <line x1="135" y1="140" x2="640" y2="140" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,5"/>
+        <!-- Angle alpha at center -->
+        <line x1="135" y1="140" x2="640" y2="55" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+        <path d="M235,140 A100,100 0 0,0 233,123" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <text x="246" y="132" fill="#38bdf8" font-size="15" font-style="italic">α</text>
+
+        <!-- Rays to P1 -->
+        <line x1="135" y1="105" x2="640" y2="55" stroke="#facc15" stroke-width="2.2"/>
+        <line x1="135" y1="175" x2="640" y2="55" stroke="#facc15" stroke-width="2.2"/>
+        <!-- Perpendicular for path diff -->
+        <line x1="135" y1="105" x2="148" y2="172" stroke="#34d399" stroke-width="2" stroke-dasharray="3,3"/>
+        <line x1="135" y1="175" x2="148" y2="172" stroke="#34d399" stroke-width="3.5"/>
+        <text x="155" y="192" fill="#34d399" font-size="13" font-weight="700">Δr = d · sin α</text>
+
+        <!-- Screen -->
+        <rect x="640" y="20" width="12" height="240" rx="3" fill="#1e293b" stroke="#475569"/>
+        <text x="662" y="250" fill="#94a3b8" font-size="13">ekran</text>
+
+        <!-- Fringes on screen -->
+        <circle cx="646" cy="140" r="6" fill="#facc15"/>
+        <text x="665" y="145" fill="#f8fafc" font-size="13">prążek 0</text>
+        <circle cx="646" cy="55" r="6" fill="#facc15"/>
+        <text x="665" y="60" fill="#f8fafc" font-size="13" font-weight="700">I rząd (+1)</text>
+        <circle cx="646" cy="225" r="6" fill="#facc15"/>
+        <text x="665" y="230" fill="#f8fafc" font-size="13">I rząd (-1)</text>
+
+        <!-- y bracket -->
+        <line x1="620" y1="55" x2="620" y2="140" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="615" y1="55" x2="625" y2="55" stroke="#38bdf8" stroke-width="2"/>
+        <line x1="615" y1="140" x2="625" y2="140" stroke="#38bdf8" stroke-width="2"/>
+        <text x="608" y="102" fill="#38bdf8" font-size="16" font-style="italic" text-anchor="end">y₁</text>
+
+        <!-- x dimension -->
+        <line x1="135" y1="248" x2="640" y2="248" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="135" y1="242" x2="135" y2="254" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="640" y1="242" x2="640" y2="254" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="387" y="268" fill="#f8fafc" font-size="16" font-style="italic" text-anchor="middle">x</text>
+      </svg>
+      <div class="lab-caption">Dwa trójkąty prostokątne o tym samym kącie α: mały daje Δr = d·sin α, a duży daje tg α = y₁/x.</div>
+    </div>
+
+    <p><strong>Wyprowadzenie w 3 linijkach (Zad. 3.2a i 3.3a):</strong></p>
+    <ol>
+      <li>Warunek jasnego prążka <span class="math">n</span>-tego rzędu: <span class="math">d · <span class="rm">sin</span> α = n · λ</span>.</li>
+      <li>Z dużego trójkąta między szczelinami a ekranem: <span class="math"><span class="rm">tg</span> α = <span class="frac"><span>y<sub>n</sub></span><span>x</span></span></span>.</li>
+      <li>Gdy kąt <span class="math">α</span> jest bardzo mały (<span class="math">d ≪ x</span>), możemy użyć przybliżenia <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>:</li>
+    </ol>
+
+    <div class="formula-box highlight">
+      <span class="math">y<sub>n</sub> = <span class="frac"><span>n · λ · x</span><span>d</span></span></span>
+      &nbsp;&nbsp;&nbsp;oraz dla I rzędu (<span class="math">n = 1</span>):&nbsp;&nbsp;&nbsp;
+      <span class="math">y<sub>1</sub> = <span class="frac"><span>λ · x</span><span>d</span></span></span>
+      <span class="formula-caption">Wzór Younga (tylko dla małych kątów!): y rośnie, gdy rośnie λ lub x, a maleje, gdy rośnie d.</span>
+    </div>
+
+    <div class="callout trap">
+      <span class="callout-title">Pułapka #2 (Zad. 3.3!): „Wzajemna odległość prążków I rzędu”</span>
+      Uważnie czytaj polecenie! Odległość <strong>od prążka zerowego</strong> do I rzędu to <span class="math">y<sub>1</sub></span>. Ale prążki I rzędu są <strong>dwa</strong> — po jednym z lewej i prawej strony środka! Dlatego odległość między nimi wynosi:
+      <div class="formula-box" style="margin:10px 0 2px; padding:10px;">
+        <span class="math">Δy = 2 · y<sub>1</sub> = <span class="frac"><span>2 · λ · x</span><span>d</span></span></span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SYMULATOR 1 -->
+  <section class="lab-panel" id="symulator-siatki">
+    <div class="sim-header">
+      <h4>Interaktywna pracownia #1: Siatka dyfrakcyjna i doświadczenie Younga</h4>
+      <div class="preset-row" aria-label="Gotowe ustawienia do zadań">
+        <button type="button" class="btn-preset active" data-preset="z34">Zad. 3.4 (α=9,1°)</button>
+        <button type="button" class="btn-preset" data-preset="z38">Zad. 3.8 (250 rys/mm)</button>
+        <button type="button" class="btn-preset" data-preset="z310">Zad. 3.10 (niebieskie)</button>
+        <button type="button" class="btn-preset" data-preset="z312air">Zad. 3.12 (akwarium puste)</button>
+        <button type="button" class="btn-preset" data-preset="z312water">Zad. 3.12 (akwarium woda)</button>
+      </div>
+    </div>
+
+    <canvas id="gratingCanvas" class="sim-canvas" aria-label="Symulacja siatki dyfrakcyjnej na żywo"></canvas>
+
+    <div class="sim-controls">
+      <div class="control-item">
+        <label for="simLambda">Długość fali w powietrzu λ <span class="val" id="outLambda">633 nm</span></label>
+        <input type="range" id="simLambda" min="380" max="750" step="1" value="633">
+      </div>
+      <div class="control-item">
+        <label for="simD">Stała siatki d <span class="val" id="outD">5.0 μm (200 rys/mm)</span></label>
+        <input type="range" id="simD" min="1.5" max="10" step="0.1" value="5.0">
+      </div>
+      <div class="control-item">
+        <label for="simX">Odległość do ekranu x <span class="val" id="outX">0.50 m</span></label>
+        <input type="range" id="simX" min="0.2" max="1.5" step="0.05" value="0.50">
+      </div>
+      <div class="control-item">
+        <label>Ośrodek (powietrze vs woda)</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" data-medium="air" id="btnAir">Powietrze (n=1,00)</button>
+          <button type="button" class="seg-btn" data-medium="water" id="btnWater">Woda (v=2,25·10⁸)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sim-readout" aria-live="polite">
+      <div class="readout-box"><span class="k">λ w ośrodku</span><span class="v" id="roLam">633.0 nm</span></div>
+      <div class="readout-box"><span class="k">sin α₁ (I rząd)</span><span class="v" id="roSin1">0.1266</span></div>
+      <div class="readout-box"><span class="k">Kąt α₁</span><span class="v" id="roAng1">7.27°</span></div>
+      <div class="readout-box"><span class="k">Odległość y₁ (dokładna)</span><span class="v" id="roY1">6.38 cm</span></div>
+      <div class="readout-box"><span class="k">Maks. rząd (cały kąt 90°)</span><span class="v" id="roNmax">7</span></div>
+      <div class="readout-box"><span class="k">Wszystkich prążków (2n+1)</span><span class="v" id="roTotal">15</span></div>
+    </div>
+  </section>
+
+  <!-- MODUŁ 3 -->
+  <article class="card">
+    <h3>
+      <span>3. Siatka dyfrakcyjna i pułapka dużych kątów</span>
+      <span class="tag-ref">Podstawa do Zad. 3.4–3.10</span>
+    </h3>
+    <p>
+      Siatka dyfrakcyjna to po prostu płytka z <strong>setkami lub tysiącami równoległych rys na każdym milimetrze</strong>. Wzór na jasne prążki jest dokładnie ten sam co u Younga (<span class="math">d·<span class="rm">sin</span> α = n·λ</span>), ale prążki są niezwykle ostre i rozstawione pod <strong>dużymi kątami</strong>!
+    </p>
+
+    <p><strong>Jak błyskawicznie policzyć stałą siatki <span class="math">d</span>?</strong> Jeśli siatka ma <span class="math">N</span> rys na <span class="math">1 mm</span>, to odległość między dwiema sąsiednimi szczelinami wynosi:</p>
+    <div class="formula-box">
+      <span class="math">d = <span class="frac"><span>1 mm</span><span>N</span></span> = <span class="frac"><span>10<sup>−3</sup> m</span><span>N</span></span></span>
+    </div>
+
+    <table class="clean-table">
+      <thead>
+        <tr><th>Gęstość rys ze zbioru</th><th>Obliczenie</th><th>Stała siatki <span class="math">d</span> w μm</th><th>Stała siatki <span class="math">d</span> w metrach</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>200 rys / mm (Zad. 3.12)</td><td>1 mm / 200</td><td><strong>5 μm</strong></td><td>5 · 10<sup>−6</sup> m = 5000 nm</td></tr>
+        <tr><td>250 rys / mm (Zad. 3.8)</td><td>1 mm / 250</td><td><strong>4 μm</strong></td><td>4 · 10<sup>−6</sup> m = 4000 nm</td></tr>
+        <tr><td>400 rys / mm (Zad. 3.6)</td><td>1 mm / 400</td><td><strong>2,5 μm</strong></td><td>2,5 · 10<sup>−6</sup> m = 2500 nm</td></tr>
+        <tr><td>500 rys / mm (Zad. 3.11)</td><td>1 mm / 500</td><td><strong>2 μm</strong></td><td>2 · 10<sup>−6</sup> m = 2000 nm</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout danger">
+      <span class="callout-title">Pułapka #3 (Zad. 3.6!): NIE używaj <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span> przy dużych kątach!</span>
+      Gdy masz w zadaniu podaną odległość na ekranie <span class="math">y</span> i odległość do ekranu <span class="math">x</span> (np. w Zad. 3.6 kąt wynosi prawie <strong>28°</strong>!), przybliżenie małych kątów daje duży błąd! Zrób to porządnie z twierdzenia Pitagorasa:
+      <div class="formula-box" style="margin:10px 0 2px; padding:10px;">
+        <span class="math"><span class="rm">sin</span> α = <span class="frac"><span>y</span><span>√(x² + y²)</span></span></span>
+        &nbsp;&nbsp;&nbsp;(albo policz <span class="math">α = <span class="rm">arctg</span>(<span class="frac"><span>y</span><span>x</span></span>)</span> na kalkulatorze i potem <span class="math"><span class="rm">sin</span> α</span>)
+      </div>
+    </div>
+
+    <p><strong>Jak policzyć liczbę wszystkich prążków na ekranie?</strong></p>
+    <ul>
+      <li>Gdy ekran jest bardzo szeroki (kąt maksymalnie zbliża się do 90°, czyli <span class="math"><span class="rm">sin</span> α &lt; 1</span>):<br>
+        <span class="math">n<sub>max</sub> = ⌊ <span class="frac"><span>d</span><span>λ</span></span> ⌋</span> &nbsp;(<strong>ZAWSZE zaokrąglamy w dół!</strong> Jeśli wyjdzie <code>4,26</code> albo <code>5,87</code> — bierzesz <code>4</code> albo <code>5</code>, bo na prążek 6. brakuje już kąta).</li>
+      <li>Gdy ekran ma ograniczoną szerokość i maksymalny kąt to <span class="math">α<sub>max</sub></span> (np. 60° w Zad. 3.8 lub 45° w Zad. 3.12):<br>
+        <span class="math">n<sub>max</sub> = ⌊ <span class="frac"><span>d · <span class="rm">sin</span> α<sub>max</sub></span><span>λ</span></span> ⌋</span>.</li>
+      <li><strong>Całkowita liczba prążków:</strong> <span class="math">N<sub>całk</sub> = 2 · n<sub>max</sub> + 1</span> (po <span class="math">n<sub>max</sub></span> z każdej strony + <strong>1 prążek zerowy pośrodku</strong>!).</li>
+    </ul>
+
+    <div class="callout trap">
+      <span class="callout-title">Pułapka #4 (Zad. 3.10!): Kolor prążka zerowego</span>
+      Dla światła <strong>białego</strong> prążek zerowy jest biały (bo wszystkie kolory uginają się o 0°). Ale jeśli na siatkę świecisz <strong>niebieskim</strong> laserem, to w prążku zerowym spotyka się tylko światło niebieskie — więc prążek zerowy jest <strong>NIEBIESKI</strong>!
+    </div>
+  </article>
+
+  <!-- MODUŁ 4 -->
+  <article class="card">
+    <h3>
+      <span>4. Siatka w wodzie — co się dzieje po zalaniu akwarium?</span>
+      <span class="tag-ref">Podstawa do Zad. 3.11 i 3.12</span>
+    </h3>
+    <p>
+      To ulubiony motyw zadań maturalnych (Zad. 3.11 i 3.12). Świecisz laserem przez siatkę, a potem zanurzasz cały układ w wodzie. Co się zmienia?
+    </p>
+    <ol>
+      <li><strong>Częstotliwość <span class="math">f</span> się NIE ZMIENIA</strong> (zależy wyłącznie od lasera, nie od tego, w czym fala płynie).</li>
+      <li><strong>Prędkość światła maleje</strong>: w powietrzu <span class="math">c ≈ 3 · 10<sup>8</sup> m/s</span>, w wodzie <span class="math">v = 2,25 · 10<sup>8</sup> m/s</span>.</li>
+      <li>Ponieważ <span class="math">λ = v / f</span>, to <strong>długość fali w wodzie też maleje</strong> w tym samym stosunku:
+        <div class="formula-box highlight">
+          <span class="math">λ<sub>wody</sub> = λ<sub>pow</sub> · <span class="frac"><span>v</span><span>c</span></span> = <span class="frac"><span>λ<sub>pow</sub></span><span>n<sub>wody</sub></span></span> = 0,75 · λ<sub>pow</sub></span>
+        </div>
+      </li>
+      <li>Skoro <span class="math">λ<sub>wody</sub></span> jest mniejsze, to z równania <span class="math"><span class="rm">sin</span> α<sub>n</sub> = <span class="frac"><span>n · λ<sub>wody</sub></span><span>d</span></span></span> wynika, że <strong>kąty ugięcia maleją</strong>! Prążki zbliżają się do prążka zerowego (zagęszczają się), a na ekranie mieści się <strong>więcej prążków wyższych rzędów</strong>.</li>
+    </ol>
+
+    <div class="lab-panel">
+      <svg viewBox="0 0 760 155" role="img" aria-label="Porównanie rozkładu prążków w powietrzu i w wodzie">
+        <text x="15" y="34" fill="#cbd5e1" font-size="13" font-weight="700">W POWIETRZU (λ = 633 nm):</text>
+        <line x1="230" y1="30" x2="730" y2="30" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="480" cy="30" r="6" fill="#ef4444"/>
+        <circle cx="405" cy="30" r="5" fill="#ef4444"/><circle cx="555" cy="30" r="5" fill="#ef4444"/>
+        <circle cx="330" cy="30" r="5" fill="#ef4444"/><circle cx="630" cy="30" r="5" fill="#ef4444"/>
+        <circle cx="255" cy="30" r="5" fill="#ef4444"/><circle cx="705" cy="30" r="5" fill="#ef4444"/>
+        <text x="480" y="54" fill="#94a3b8" font-size="11" text-anchor="middle">0</text>
+        <text x="555" y="54" fill="#94a3b8" font-size="11" text-anchor="middle">+1</text>
+        <text x="630" y="54" fill="#94a3b8" font-size="11" text-anchor="middle">+2</text>
+        <text x="705" y="54" fill="#94a3b8" font-size="11" text-anchor="middle">+3</text>
+
+        <text x="15" y="108" fill="#38bdf8" font-size="13" font-weight="700">W WODZIE (λw = 475 nm):</text>
+        <line x1="230" y1="104" x2="730" y2="104" stroke="#0f2942" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="480" cy="104" r="6" fill="#ef4444"/>
+        <circle cx="424" cy="104" r="5" fill="#ef4444"/><circle cx="536" cy="104" r="5" fill="#ef4444"/>
+        <circle cx="368" cy="104" r="5" fill="#ef4444"/><circle cx="592" cy="104" r="5" fill="#ef4444"/>
+        <circle cx="312" cy="104" r="5" fill="#ef4444"/><circle cx="648" cy="104" r="5" fill="#ef4444"/>
+        <circle cx="256" cy="104" r="5" fill="#ef4444"/><circle cx="704" cy="104" r="5" fill="#ef4444"/>
+        <text x="480" y="128" fill="#38bdf8" font-size="11" text-anchor="middle">0</text>
+        <text x="536" y="128" fill="#38bdf8" font-size="11" text-anchor="middle">+1</text>
+        <text x="592" y="128" fill="#38bdf8" font-size="11" text-anchor="middle">+2</text>
+        <text x="648" y="128" fill="#38bdf8" font-size="11" text-anchor="middle">+3</text>
+        <text x="704" y="128" fill="#38bdf8" font-size="11" text-anchor="middle">+4 (zmieścił się!)</text>
+      </svg>
+      <div class="lab-caption">Po zalaniu wodą kolor światła (częstotliwość) się nie zmienia, ale λ maleje o 25% — prążki zwężają się do środka i mieści się ich więcej!</div>
+    </div>
+  </article>
+
+  <!-- MODUŁ 5 -->
+  <article class="card">
+    <h3>
+      <span>5. Interferencja w cienkich warstwach (błonka mydlana, lód na szkle)</span>
+      <span class="tag-ref">Podstawa do Zad. 3.13 i 3.14</span>
+    </h3>
+    <p>
+      Dlaczego bańka mydlana albo kałuża benzyny mieni się kolorami? Światło odbija się <strong>dwa razy</strong>: raz od górnej powierzchni warstwy, a drugi raz od dolnej (po przejściu w tę i z powrotem grubości <span class="math">g</span>). Te dwa odbite promienie interferują!
+    </p>
+
+    <div class="callout rule">
+      <span class="callout-title">Złota zasada 3 kroków dla cienkich warstw (padanie prostopadłe):</span>
+      <ol style="margin:6px 0 0; padding-left:20px;">
+        <li><strong>Droga optyczna:</strong> Drugi promień pokonuje w warstwie o współczynniku załamania <span class="math">n</span> drogę <span class="math">2g</span>. Ponieważ fala w środku jest krótsza (<span class="math">λ<sub>n</sub> = λ / n</span>), równoważna droga w powietrzu to <span class="math">2 · n · g</span>.</li>
+        <li><strong>Sprawdź skoki fazy przy odbiciu!</strong> Gdy światło odbija się od ośrodka <strong>gęstszego optycznie</strong> (<span class="math">n<sub>przed</sub> &lt; n<sub>za</sub></span>), odbita fala odwraca się „do góry nogami” (zmiana fazy o <span class="math">π</span>, czyli jakby przebyła dodatkowo pół fali <span class="math">λ/2</span>). Gdy odbija się od ośrodka rzadszego (<span class="math">n<sub>przed</sub> &gt; n<sub>za</sub></span>), faza się nie zmienia!</li>
+        <li><strong>Policz, ile było skoków fazy (0, 1 czy 2):</strong></li>
+      </ol>
+    </div>
+
+    <div class="lab-panel">
+      <svg viewBox="0 0 760 240" role="img" aria-label="Porównanie skoków fazy w błonce mydlanej i warstwie lodu na szkle">
+        <!-- Left: Soap film (1 phase jump) -->
+        <rect x="8" y="8" width="364" height="224" rx="10" fill="#111827" stroke="#1e293b"/>
+        <text x="190" y="30" fill="#fbbf24" font-size="13.5" font-weight="700" text-anchor="middle">Zad. 3.13: Błonka mydlana (1 skok fazy)</text>
+        <text x="26" y="60" fill="#94a3b8" font-size="12">Powietrze (n = 1,00)</text>
+        <rect x="20" y="72" width="340" height="72" fill="#1e3a5f" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="28" y="112" fill="#e0f2fe" font-size="12.5" font-weight="700">Błonka (n = 1,33), grubość g</text>
+        <text x="26" y="168" fill="#94a3b8" font-size="12">Powietrze (n = 1,00)</text>
+
+        <!-- Rays left -->
+        <line x1="210" y1="38" x2="235" y2="72" stroke="#facc15" stroke-width="2"/>
+        <line x1="235" y1="72" x2="260" y2="38" stroke="#facc15" stroke-width="2"/>
+        <circle cx="235" cy="72" r="4.5" fill="#f87171"/>
+        <text x="268" y="54" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1 &lt; 1,33)</text>
+        <line x1="235" y1="72" x2="255" y2="144" stroke="#facc15" stroke-width="2"/>
+        <line x1="255" y1="144" x2="275" y2="72" stroke="#facc15" stroke-width="2"/>
+        <line x1="275" y1="72" x2="300" y2="38" stroke="#facc15" stroke-width="2"/>
+        <circle cx="255" cy="144" r="4.5" fill="#34d399"/>
+        <text x="264" y="162" fill="#34d399" font-size="11.5" font-weight="700">Brak skoku (1,33 &gt; 1)</text>
+        <text x="190" y="198" fill="#34d399" font-size="12.5" font-weight="700" text-anchor="middle">WZMOCNIENIE: 2ng = (m + 1/2)λ</text>
+        <text x="190" y="218" fill="#cbd5e1" font-size="12" text-anchor="middle">g = (2m+1)λ / (4n)  →  g₁, 3g₁, 5g₁…</text>
+
+        <!-- Right: Ice on glass (2 phase jumps) -->
+        <rect x="388" y="8" width="364" height="224" rx="10" fill="#111827" stroke="#1e293b"/>
+        <text x="570" y="30" fill="#38bdf8" font-size="13.5" font-weight="700" text-anchor="middle">Zad. 3.14: Lód na szkle (2 skoki znoszą się!)</text>
+        <text x="406" y="60" fill="#94a3b8" font-size="12">Powietrze (n = 1,00)</text>
+        <rect x="400" y="72" width="340" height="72" fill="#1e293b" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="408" y="112" fill="#e0f2fe" font-size="12.5" font-weight="700">Lód (n ≈ 1,30), grubość g</text>
+        <rect x="400" y="144" width="340" height="32" fill="#0f172a" stroke="#475569"/>
+        <text x="408" y="164" fill="#94a3b8" font-size="12">Szkło (n ≈ 1,50 &gt; n_lodu)</text>
+
+        <!-- Rays right -->
+        <line x1="590" y1="38" x2="615" y2="72" stroke="#f87171" stroke-width="2"/>
+        <line x1="615" y1="72" x2="640" y2="38" stroke="#f87171" stroke-width="2"/>
+        <circle cx="615" cy="72" r="4.5" fill="#f87171"/>
+        <text x="646" y="54" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1 &lt; 1,30)</text>
+        <line x1="615" y1="72" x2="635" y2="144" stroke="#f87171" stroke-width="2"/>
+        <line x1="635" y1="144" x2="655" y2="72" stroke="#f87171" stroke-width="2"/>
+        <line x1="655" y1="72" x2="680" y2="38" stroke="#f87171" stroke-width="2"/>
+        <circle cx="635" cy="144" r="4.5" fill="#f87171"/>
+        <text x="643" y="162" fill="#f87171" font-size="11.5" font-weight="700">SKOK +π (1,30 &lt; 1,5)</text>
+        <text x="570" y="198" fill="#f87171" font-size="12.5" font-weight="700" text-anchor="middle">WYGASZENIE („brak czerwieni”): 2ng = (m + 1/2)λ</text>
+        <text x="570" y="218" fill="#cbd5e1" font-size="12" text-anchor="middle">g = (2m+1)λ / (4n)  →  g₁, 3g₁, 5g₁…</text>
+      </svg>
+    </div>
+
+    <div class="callout trap">
+      <span class="callout-title">Zobacz jak pięknie łączą się Zadania 3.13 i 3.14!</span>
+      W <strong>Zad. 3.13</strong> pytają o <em>wzmocnienie</em> przy 1 skoku fazy, a w <strong>Zad. 3.14</strong> pytają o <em>wygaszenie</em> przy 2 skokach fazy. W obu przypadkach wychodzi dokładnie ten sam wzór:
+      <div class="formula-box highlight" style="margin:10px 0 2px; padding:10px;">
+        <span class="math">g = <span class="frac"><span>(2m + 1) · λ</span><span>4 · n</span></span></span> &nbsp;dla <span class="math">m = 0, 1, 2…</span> &nbsp;czyli kolejno:&nbsp; <span class="math">g<sub>1</sub>, &nbsp;3g<sub>1</sub>, &nbsp;5g<sub>1</sub>…</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SYMULATOR 2 -->
+  <section class="lab-panel" id="symulator-warstw">
+    <div class="sim-header">
+      <h4>Interaktywna pracownia #2: Fale odbite w cienkiej warstwie</h4>
+      <div class="preset-row">
+        <button type="button" class="btn-preset active" id="preset313">Zad. 3.13: Błonka g₁=110,9 nm</button>
+        <button type="button" class="btn-preset" id="preset313b">Zad. 3.13: Błonka g₂=332,7 nm</button>
+        <button type="button" class="btn-preset" id="preset314">Zad. 3.14: Lód g₁=134,5 nm</button>
+      </div>
+    </div>
+
+    <canvas id="filmCanvas" class="sim-canvas-sm" aria-label="Symulacja interferencji w cienkiej warstwie"></canvas>
+
+    <div class="sim-controls">
+      <div class="control-item">
+        <label>Układ warstw</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" id="filmSoap">Błonka (n=1,33 • 1 skok)</button>
+          <button type="button" class="seg-btn" id="filmIce">Lód na szkle (n=1,30 • 2 skoki)</button>
+        </div>
+      </div>
+      <div class="control-item">
+        <label for="filmG">Grubość warstwy g <span class="val" id="outFilmG">110.9 nm</span></label>
+        <input type="range" id="filmG" min="50" max="700" step="0.5" value="110.9">
+      </div>
+      <div class="control-item">
+        <label for="filmLam">Długość fali λ <span class="val" id="outFilmLam">590 nm</span></label>
+        <input type="range" id="filmLam" min="400" max="720" step="1" value="590">
+      </div>
+    </div>
+
+    <div class="sim-readout" aria-live="polite">
+      <div class="readout-box"><span class="k">Droga optyczna 2·n·g</span><span class="v" id="roFilmOpt">295.0 nm</span></div>
+      <div class="readout-box"><span class="k">Różnica faz (z odbiciami)</span><span class="v" id="roFilmPhase">0.00 π</span></div>
+      <div class="readout-box"><span class="k">Stan odbicia</span><span class="v" id="roFilmState">MAKS. WZMOCNIENIE</span></div>
+    </div>
+  </section>
+
+  <!-- MODUŁ 6: ŚCIĄGA -->
+  <article class="card" id="sciaga">
+    <h3>
+      <span>6. Złota ściąga na sprawdzian + 6 pułapek</span>
+      <span class="tag-ref">Powtórka w 60 sekund</span>
+    </h3>
+
+    <div class="table-wrap">
+      <table class="clean-table formula-table">
+        <thead>
+          <tr><th>Zagadnienie</th><th>Wzór / Reguła</th><th>Kiedy stosować?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Stała siatki dyfrakcyjnej</strong></td>
+            <td class="formula-cell"><span class="eq-line math">d = <span class="frac"><span>1 mm</span><span>liczba rys na 1 mm</span></span></span></td>
+            <td>Zawsze zamień na metry lub nanometry przed podstawieniem!</td>
+          </tr>
+          <tr>
+            <td><strong>Prążki na siatce (dokładny)</strong></td>
+            <td class="formula-cell"><span class="eq-line math">d · <span class="rm">sin</span> α<sub>n</sub> = n · λ</span></td>
+            <td>Zawsze działa! Również przy dużych kątach (10°–89°).</td>
+          </tr>
+          <tr>
+            <td><strong>Odległość na ekranie (dokładna)</strong></td>
+            <td class="formula-cell">
+              <span class="eq-line math"><span class="rm">tg</span> α<sub>n</sub> = <span class="frac"><span>y<sub>n</sub></span><span>x</span></span></span>
+              <span class="eq-line math"><span class="rm">sin</span> α<sub>n</sub> = <span class="frac"><span>y<sub>n</sub></span><span>√(x² + y<sub>n</sub>²)</span></span></span>
+            </td>
+            <td>Gdy kąt nie jest bardzo mały (Zad. 3.4, 3.6, 3.12, D2).</td>
+          </tr>
+          <tr>
+            <td><strong>Wzór Younga (małe kąty)</strong></td>
+            <td class="formula-cell"><span class="eq-line math">y<sub>n</sub> = <span class="frac"><span>n · λ · x</span><span>d</span></span></span></td>
+            <td>Gdy <span class="math">d ≪ x</span> lub zadanie daje wskazówkę <span class="eq-nowrap math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span> (Zad. 3.2, 3.3, D1).</td>
+          </tr>
+          <tr>
+            <td><strong>Liczba prążków na ekranie</strong></td>
+            <td class="formula-cell">
+              <span class="eq-line math">n<sub>max</sub> = ⌊ <span class="frac"><span>d · <span class="rm">sin</span> α<sub>max</sub></span><span>λ</span></span> ⌋</span>
+              <span class="eq-line math">N = 2n<sub>max</sub> + 1</span>
+            </td>
+            <td>Dla całego ekranu <span class="eq-nowrap math"><span class="rm">sin</span> α<sub>max</sub> &lt; 1</span>. Zawsze zaokrąglaj <span class="math">n<sub>max</sub></span> w dół!</td>
+          </tr>
+          <tr>
+            <td><strong>Siatka w wodzie</strong></td>
+            <td class="formula-cell">
+              <span class="eq-line math">λ<sub>w</sub> = λ · <span class="frac"><span>v</span><span>c</span></span> = <span class="frac"><span>λ</span><span>n<sub>w</sub></span></span></span>
+              <span class="eq-line math" style="font-size:0.85em; color:var(--ink-muted);">(częstotliwość f = const)</span>
+            </td>
+            <td><span class="eq-nowrap math">v<sub>w</sub> = 2,25·10⁸ m/s</span>, <span class="eq-nowrap math">c = 3·10⁸ m/s</span> ⇒ <span class="eq-nowrap math">λ<sub>w</sub> = 0,75 λ</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cienkie warstwy</strong></td>
+            <td class="formula-cell">
+              <span class="eq-line math">g = <span class="frac"><span>(2m + 1) · λ</span><span>4 · n</span></span></span>
+              <span class="eq-line math" style="font-size:0.85em; color:var(--ink-muted);">(m = 0, 1, 2… → g₁, 3g₁, 5g₁)</span>
+            </td>
+            <td>1 skok fazy = wzmocnienie; 2 skoki (lub 0) = wygaszenie.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout intuition">
+      <span class="callout-title">Przedrostki jednostek — wbij do pamięci:</span>
+      <code>1 nm = 10⁻⁹ m</code> &nbsp;|&nbsp;
+      <code>1 μm = 10⁻⁶ m = 1000 nm</code> &nbsp;|&nbsp;
+      <code>1 mm = 10⁻³ m = 1000 μm</code> &nbsp;|&nbsp;
+      <code>1 cm = 10⁻² m</code>.
+      <br>Tip: skoro <span class="math">d</span> i <span class="math">λ</span> często występują w ilorazie <span class="math">λ/d</span>, najwygodniej zamienić oba na <strong>nanometry</strong> (np. <span class="math">5 μm = 5000 nm</span>) — zera skracają się błyskawicznie!
+    </div>
+  </article>
+
+  <!-- CZĘŚĆ II: ZADANIA -->
+  <h2 class="section-title" id="zadania"><span class="num">II</span> Zadania ze zbioru (3.1–3.14) + Trening otwarty (D1–D8)</h2>
+
+  <div class="tasks-toolbar">
+    <div class="filter-pills" role="group" aria-label="Filtruj zadania według tematu">
+      <button type="button" class="filter-btn active" data-filter="all">Wszystkie (22)</button>
+      <button type="button" class="filter-btn" data-filter="pf">P / F (3)</button>
+      <button type="button" class="filter-btn" data-filter="young">Young (3)</button>
+      <button type="button" class="filter-btn" data-filter="siatka">Siatka (8)</button>
+      <button type="button" class="filter-btn" data-filter="woda">Woda / Ciecz (4)</button>
+      <button type="button" class="filter-btn" data-filter="warstwy">Cienkie warstwy (4)</button>
+      <button type="button" class="filter-btn" data-filter="trening">Tylko trening otwarty (8)</button>
+    </div>
+    <div class="bulk-actions">
+      <button type="button" class="btn-outline" id="expandAllBtn">Rozwiń wszystkie rozwiązania</button>
+      <button type="button" class="btn-outline" id="collapseAllBtn">Zwiń wszystkie</button>
+    </div>
+  </div>
+
+  <!-- ZADANIE 3.1 -->
+  <article class="task-card" data-cat="pf" data-task="3.1">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.1</span>
+        <span class="task-cat">Prawda / Fałsz • Teoria falowa</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.1"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Oceń prawdziwość poniższych zdań. Wskaż <strong>P</strong>, jeśli zdanie jest prawdziwe, albo <strong>F</strong>, jeśli jest fałszywe. <em>(Kliknij P lub F w tabeli, aby sprawdzić odpowiedź!)</em></p>
+      <table class="pf-table">
+        <thead>
+          <tr><th>#</th><th>Zdanie</th><th>Ocena</th></tr>
+        </thead>
+        <tbody>
+          <tr data-ans="P">
+            <td>1.</td>
+            <td>Doświadczenie Thomasa Younga potwierdza falową naturę światła.
+              <div class="pf-feedback"><strong>Prawda!</strong> Prążki interferencyjne mogą powstać tylko dla fal.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="F">
+            <td>2.</td>
+            <td>Fale są spójne, gdy różnica faz spotykających się fal jest w każdym punkcie zależna od czasu.
+              <div class="pf-feedback"><strong>Fałsz!</strong> Różnica faz musi być <em>niezależna od czasu</em> (stała w czasie).</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="P">
+            <td>3.</td>
+            <td>Spójność fal jest koniecznym warunkiem otrzymania niezmieniającego się w czasie obrazu interferencyjnego.
+              <div class="pf-feedback"><strong>Prawda!</strong> Gdy fale nie są spójne, maksima i minima cały czas skaczą i zlewają się w jednolite oświetlenie.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="F">
+            <td>4.</td>
+            <td>Następstwem zjawiska interferencji jest zawsze zjawisko dyfrakcji.
+              <div class="pf-feedback"><strong>Fałsz!</strong> Jest odwrotnie: w doświadczeniach ze szczelinami to dyfrakcja umożliwia interferencję, a poza tym interferencja (np. w cienkich warstwach) nie wywołuje dyfrakcji.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="P">
+            <td>5.</td>
+            <td>W doświadczeniu Younga obserwujemy zjawisko interferencji fali elektromagnetycznej.
+              <div class="pf-feedback"><strong>Prawda!</strong> Światło widzialne to fala elektromagnetyczna.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <details class="sol-box">
+        <summary>Pokaż pełny klucz odpowiedzi i uzasadnienia</summary>
+        <div class="details-content">
+          <p>Poprawny ciąg odpowiedzi: <span class="ans-chip">1. P &nbsp;|&nbsp; 2. F &nbsp;|&nbsp; 3. P &nbsp;|&nbsp; 4. F &nbsp;|&nbsp; 5. P</span></p>
+          <p>Uważaj na słowo <em>„zależna”</em> w pkt 2 — na sprawdzianie często podmieniają „stała / niezależna od czasu” na „zależna od czasu”.</p>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.2 -->
+  <article class="task-card" data-cat="young" data-task="3.2">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.2</span>
+        <span class="task-cat">Doświadczenie Younga</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.2"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na wzór doświadczenia Younga wykonano doświadczenie, w którym użyto światła monochromatycznego o długości fali <span class="math">λ</span>. Odległość szczelin wynosiła <span class="math">d</span>, a ich odległość od ekranu była równa <span class="math">x</span>.</p>
+      <ol type="a">
+        <li>Wyprowadź związek między odległością <span class="math">y</span> środka prążka zerowego od środka prążka I rzędu na ekranie a wielkościami <span class="math">d</span>, <span class="math">x</span> i <span class="math">λ</span>.</li>
+        <li>Odpowiedz na pytania. Jak zmieni się odległość <span class="math">y</span>, gdy:
+          <ul>
+            <li>wzrośnie odległość <span class="math">x</span> od ekranu;</li>
+            <li>wzrośnie długość fali <span class="math">λ</span> światła oświetlającego szczeliny;</li>
+            <li>zmaleje odległość <span class="math">d</span> między szczelinami?</li>
+          </ul>
+        </li>
+        <li>Oblicz <span class="math">y</span> dla następujących danych: <span class="math">λ = 600 nm</span>, <span class="math">x = 1 m</span>, <span class="math">d = 0,3 mm</span>.</li>
+      </ol>
+
+      <details class="hint-box">
+        <summary>Podpowiedź wykładowcy</summary>
+        <div class="details-content">
+          Użyj warunku I rzędu (<span class="math">n = 1</span>): <span class="math">d·<span class="rm">sin</span> α = λ</span> oraz geometrii <span class="math"><span class="rm">tg</span> α = y/x</span>. Ponieważ <span class="math">d = 0,3 mm</span> jest tysiące razy mniejsze niż <span class="math">x = 1 m</span>, kąt <span class="math">α</span> jest maleńki, więc <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>.
+        </div>
+      </details>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Wyprowadzenie:</strong><br>
+            Dla prążka I rzędu (<span class="math">n = 1</span>) warunek wzmocnienia daje: <span class="math">d·<span class="rm">sin</span> α = λ</span>, skąd <span class="math"><span class="rm">sin</span> α = <span class="frac"><span>λ</span><span>d</span></span></span>.<br>
+            Z geometrii układu na ekranie: <span class="math"><span class="rm">tg</span> α = <span class="frac"><span>y</span><span>x</span></span></span>.<br>
+            Ponieważ <span class="math">d ≪ x</span>, kąt <span class="math">α</span> jest bardzo mały i zachodzi <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>:<br>
+            <span class="math"><span class="frac"><span>y</span><span>x</span></span> = <span class="frac"><span>λ</span><span>d</span></span></span> &nbsp;⇒&nbsp; <span class="ans-chip"><span class="math">y = <span class="frac"><span>λ · x</span><span>d</span></span></span></span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Zależności ze wzoru <span class="math">y = λx / d</span>:</strong>
+            <ul>
+              <li>Gdy <span class="math">x</span> wzrośnie (licznik rośnie) ⇒ odległość <span class="math">y</span> <strong>wzrośnie</strong> (wprost proporcjonalnie).</li>
+              <li>Gdy <span class="math">λ</span> wzrośnie (licznik rośnie) ⇒ odległość <span class="math">y</span> <strong>wzrośnie</strong> (wprost proporcjonalnie).</li>
+              <li>Gdy <span class="math">d</span> zmaleje (mianownik maleje) ⇒ odległość <span class="math">y</span> <strong>wzrośnie</strong> (odwrotnie proporcjonalnie).</li>
+            </ul>
+          </div>
+          <div class="sol-step">
+            <strong>c) Obliczenia:</strong><br>
+            Zamieniamy na jednostki podstawowe (metry):<br>
+            <span class="math">λ = 600 nm = 6 · 10<sup>−7</sup> m</span><br>
+            <span class="math">x = 1 m</span><br>
+            <span class="math">d = 0,3 mm = 3 · 10<sup>−4</sup> m</span><br>
+            <span class="math">y = <span class="frac"><span>6 · 10<sup>−7</sup> m · 1 m</span><span>3 · 10<sup>−4</sup> m</span></span> = 2 · 10<sup>−3</sup> m = </span> <span class="ans-chip">2 mm</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.3 -->
+  <article class="task-card" data-cat="young" data-task="3.3">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.3</span>
+        <span class="task-cat">Doświadczenie Younga</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.3"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>W doświadczeniu Younga dwie szczeliny są od siebie odległe o <span class="math">d = 0,2 mm</span>, a odległość szczelin od ekranu <span class="math">x = 80 cm</span>.</p>
+      <ol type="a">
+        <li>Wyprowadź wzór na wzajemną odległość <span class="math">Δy</span> otrzymanych na ekranie prążków I rzędu, gdy szczeliny są oświetlone światłem o długości fali <span class="math">λ</span>.</li>
+        <li>Z wyprowadzonego wzoru wywnioskuj, jak wzajemna odległość tych prążków zależy od odległości między szczelinami.</li>
+        <li>Oblicz <span class="math">Δy</span> dla światła czerwonego o długości fali <span class="math">650 nm</span> i żółtego o długości fali <span class="math">590 nm</span>.</li>
+      </ol>
+      <p><em>Wskazówka: Dla małych kątów <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>.</em></p>
+
+      <div class="lab-panel" style="padding:12px 16px;">
+        <svg viewBox="0 0 700 120" role="img" aria-label="Wzajemna odległość dwóch prążków pierwszego rzędu">
+          <line x1="60" y1="60" x2="640" y2="60" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5"/>
+          <rect x="60" y="15" width="8" height="90" fill="#475569"/>
+          <rect x="590" y="10" width="10" height="100" fill="#1e293b" stroke="#475569"/>
+          <circle cx="595" cy="60" r="5" fill="#ef4444"/>
+          <circle cx="595" cy="24" r="5" fill="#ef4444"/>
+          <circle cx="595" cy="96" r="5" fill="#ef4444"/>
+          <text x="612" y="28" fill="#f8fafc" font-size="12">+1</text>
+          <text x="612" y="64" fill="#94a3b8" font-size="12">0</text>
+          <text x="612" y="100" fill="#f8fafc" font-size="12">-1</text>
+          <line x1="570" y1="24" x2="570" y2="96" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="564" y1="24" x2="576" y2="24" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="564" y1="96" x2="576" y2="96" stroke="#38bdf8" stroke-width="2"/>
+          <text x="556" y="65" fill="#38bdf8" font-size="14" font-weight="700" text-anchor="end">Δy = 2 · y₁</text>
+          <text x="320" y="108" fill="#94a3b8" font-size="12" text-anchor="middle">x = 80 cm = 0,8 m</text>
+        </svg>
+      </div>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Wyprowadzenie <span class="math">Δy</span>:</strong><br>
+            Odległość jednego prążka I rzędu od prążka zerowego to <span class="math">y<sub>1</sub> = <span class="frac"><span>λ·x</span><span>d</span></span></span> (jak w Zad. 3.2).<br>
+            Prążki I rzędu leżą symetrycznie po obu stronach prążka zerowego, więc odległość między nimi to:<br>
+            <span class="ans-chip"><span class="math">Δy = 2 · y<sub>1</sub> = <span class="frac"><span>2 · λ · x</span><span>d</span></span></span></span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Wniosek:</strong><br>
+            Odległość <span class="math">Δy</span> jest <strong>odwrotnie proporcjonalna</strong> do odległości <span class="math">d</span> między szczelinami (im bliżej siebie są szczeliny, tym szerzej rozstawione są prążki na ekranie).
+          </div>
+          <div class="sol-step">
+            <strong>c) Obliczenia:</strong><br>
+            Dane: <span class="math">d = 0,2 mm = 2 · 10<sup>−4</sup> m</span>, &nbsp;<span class="math">x = 80 cm = 0,8 m</span>.<br>
+            • Dla światła czerwonego (<span class="math">λ<sub>cz</sub> = 650 nm = 6,5 · 10<sup>−7</sup> m</span>):<br>
+            <span class="math">Δy<sub>cz</sub> = <span class="frac"><span>2 · 6,5 · 10<sup>−7</sup> · 0,8</span><span>2 · 10<sup>−4</sup></span></span> = 5,2 · 10<sup>−3</sup> m = </span> <span class="ans-chip">5,2 mm</span><br><br>
+            • Dla światła żółtego (<span class="math">λ<sub>ż</sub> = 590 nm = 5,9 · 10<sup>−7</sup> m</span>):<br>
+            <span class="math">Δy<sub>ż</sub> = <span class="frac"><span>2 · 5,9 · 10<sup>−7</sup> · 0,8</span><span>2 · 10<sup>−4</sup></span></span> = 4,72 · 10<sup>−3</sup> m = </span> <span class="ans-chip">4,72 mm</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.4 -->
+  <article class="task-card" data-cat="siatka" data-task="3.4">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.4</span>
+        <span class="task-cat">Siatka dyfrakcyjna</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.4"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Rysunek przedstawia przejście promieni przez środek siatki dyfrakcyjnej (proporcje nie są zachowane).</p>
+
+      <div class="lab-panel" style="padding:14px;">
+        <svg viewBox="0 0 700 180" role="img" aria-label="Rysunek do zadania 3.4: siatka, ekran w odległości 50 cm, prążek I w odległości 8 cm">
+          <!-- Incoming rays -->
+          <line x1="50" y1="45" x2="120" y2="45" stroke="#fb923c" stroke-width="2"/>
+          <line x1="50" y1="85" x2="120" y2="85" stroke="#fb923c" stroke-width="2"/>
+          <line x1="50" y1="125" x2="120" y2="125" stroke="#fb923c" stroke-width="2"/>
+          <!-- Grating -->
+          <line x1="125" y1="20" x2="125" y2="155" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="10,5"/>
+          <!-- Rays to 0 -->
+          <line x1="125" y1="125" x2="585" y2="125" stroke="#fb923c" stroke-width="2"/>
+          <!-- Rays to I -->
+          <line x1="125" y1="45" x2="585" y2="35" stroke="#fb923c" stroke-width="1.8"/>
+          <line x1="125" y1="85" x2="585" y2="35" stroke="#fb923c" stroke-width="1.8"/>
+          <line x1="125" y1="125" x2="585" y2="35" stroke="#facc15" stroke-width="2.4"/>
+          <!-- Angle alpha -->
+          <path d="M235,125 A110,110 0 0,0 233,108" fill="none" stroke="#38bdf8" stroke-width="2"/>
+          <text x="245" y="116" fill="#38bdf8" font-size="16" font-style="italic">α</text>
+          <!-- Screen -->
+          <rect x="585" y="25" width="10" height="120" fill="#1e293b" stroke="#64748b"/>
+          <text x="590" y="164" fill="#94a3b8" font-size="12" text-anchor="middle">ekran</text>
+          <circle cx="590" cy="35" r="4.5" fill="#facc15"/>
+          <circle cx="590" cy="125" r="4.5" fill="#fb923c"/>
+          <text x="605" y="38" fill="#f8fafc" font-size="14" font-weight="700">I</text>
+          <text x="605" y="129" fill="#f8fafc" font-size="14" font-weight="700">0</text>
+          <!-- Labels -->
+          <text x="355" y="143" fill="#e2e8f0" font-size="14" text-anchor="middle">50 cm</text>
+          <line x1="628" y1="35" x2="628" y2="125" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="622" y1="35" x2="634" y2="35" stroke="#cbd5e1" stroke-width="1.5"/>
+          <line x1="622" y1="125" x2="634" y2="125" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="642" y="85" fill="#e2e8f0" font-size="14">8 cm</text>
+        </svg>
+      </div>
+
+      <ol type="a">
+        <li>Oblicz kąt między kierunkiem pierwotnym wiązki i promieniem, który w wyniku interferencji z pozostałymi promieniami daje prążek I rzędu.</li>
+        <li>Oblicz długość fali światła padającego na siatkę dyfrakcyjną, jeśli odległość między sąsiednimi szczelinami <span class="math">d = 2,5 μm</span>.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Kąt ugięcia <span class="math">α</span>:</strong><br>
+            Z trójkąta prostokątnego (przyprostokątne <span class="math">8 cm</span> i <span class="math">50 cm</span>):<br>
+            <span class="math"><span class="rm">tg</span> α = <span class="frac"><span>8 cm</span><span>50 cm</span></span> = 0,16</span><br>
+            Odczytujemy z kalkulatora / tablic: <span class="math">α = <span class="rm">arctg</span>(0,16) ≈ </span> <span class="ans-chip">9,09° (≈ 9,1°)</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Długość fali <span class="math">λ</span>:</strong><br>
+            Dla I rzędu (<span class="math">n = 1</span>): <span class="math">λ = d · <span class="rm">sin</span> α</span>, gdzie <span class="math">d = 2,5 μm = 2500 nm</span>.<br>
+            Dokładnie z Pitagorasa: <span class="math"><span class="rm">sin</span> α = <span class="frac"><span>8</span><span>√(50² + 8²)</span></span> = <span class="frac"><span>8</span><span>√2564</span></span> ≈ 0,1580</span>.<br>
+            <span class="math">λ = 2500 nm · 0,1580 ≈ </span> <span class="ans-chip">395 nm</span><br>
+            <small style="color:var(--ink-muted)">(Uwaga: gdyby nauczyciel użył tu przybliżenia małych kątów sin α ≈ tg α = 0,16, wyszłoby 400 nm — warto na sprawdzianie policzyć dokładnie z sin 9,09° ≈ 0,1580).</small>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.5 -->
+  <article class="task-card" data-cat="siatka" data-task="3.5">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.5</span>
+        <span class="task-cat">Siatka dyfrakcyjna</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.5"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Oblicz długość fali światła laserowego, które po przejściu przez siatkę dyfrakcyjną daje na ekranie tylko prążki I i II rzędu. Stała siatki <span class="math">d = 0,0025 mm</span>, sinus kąta ugięcia dla prążka II rzędu wynosi <span class="math">0,6</span>.</p>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <p>Dane: <span class="math">d = 0,0025 mm = 2,5 · 10<sup>−6</sup> m = 2500 nm</span>, &nbsp;<span class="math">n = 2</span>, &nbsp;<span class="math"><span class="rm">sin</span> α<sub>2</sub> = 0,6</span>.</p>
+          <p>Ze wzoru siatki dyfrakcyjnej <span class="math">d · <span class="rm">sin</span> α<sub>2</sub> = 2 · λ</span> wyznaczamy <span class="math">λ</span>:</p>
+          <p><span class="math">λ = <span class="frac"><span>d · <span class="rm">sin</span> α<sub>2</sub></span><span>2</span></span> = <span class="frac"><span>2500 nm · 0,6</span><span>2</span></span> = </span> <span class="ans-chip">750 nm (7,5 · 10⁻⁷ m)</span></p>
+          <p><small style="color:var(--ink-muted)">Sprawdzenie zgodności z treścią: dla III rzędu sin α₃ musiałby wynosić 0,9, a dla IV rzędu 1,2 (niemożliwe) — w rzeczywistości jest to granica czerwieni/bliskiej podczerwieni.</small></p>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.6 -->
+  <article class="task-card" data-cat="siatka" data-task="3.6">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.6</span>
+        <span class="task-cat">Siatka dyfrakcyjna • Duży kąt!</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.6"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na siatkę dyfrakcyjną mającą <span class="math">400</span> rys na <span class="math">1 mm</span> pada prostopadle wiązka światła monochromatycznego. Na ekranie odległym o <span class="math">20 cm</span> od siatki widoczne są prążki interferencyjne I, II i III rzędu. Oblicz długość fali padającego światła, jeżeli odległość między prążkami III rzędu wynosi <span class="math">21,2 cm</span>.</p>
+
+      <div class="lab-panel" style="padding:12px;">
+        <svg viewBox="0 0 700 155" role="img" aria-label="Geometria zadania 3.6: duży kąt dla III rzędu">
+          <line x1="90" y1="78" x2="550" y2="78" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5"/>
+          <line x1="90" y1="20" x2="90" y2="136" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8,4"/>
+          <line x1="90" y1="78" x2="550" y2="25" stroke="#a78bfa" stroke-width="2.4"/>
+          <line x1="90" y1="78" x2="550" y2="131" stroke="#a78bfa" stroke-width="2.4"/>
+          <rect x="550" y="15" width="10" height="126" fill="#1e293b" stroke="#64748b"/>
+          <circle cx="555" cy="25" r="5" fill="#a78bfa"/><circle cx="555" cy="78" r="4" fill="#94a3b8"/><circle cx="555" cy="131" r="5" fill="#a78bfa"/>
+          <text x="572" y="29" fill="#f8fafc" font-size="12">III (+3)</text>
+          <text x="572" y="82" fill="#94a3b8" font-size="12">0</text>
+          <text x="572" y="135" fill="#f8fafc" font-size="12">III (-3)</text>
+          <text x="320" y="96" fill="#e2e8f0" font-size="13" text-anchor="middle">x = 20 cm</text>
+          <text x="538" y="54" fill="#38bdf8" font-size="13" text-anchor="end">y₃ = 10,6 cm</text>
+          <text x="640" y="82" fill="#fbbf24" font-size="13" font-weight="700">21,2 cm</text>
+          <line x1="628" y1="25" x2="628" y2="131" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="195" y="72" fill="#38bdf8" font-size="13">α₃ ≈ 27,9°</text>
+        </svg>
+      </div>
+
+      <details class="hint-box">
+        <summary>Podpowiedź wykładowcy (dwie pułapki naraz!)</summary>
+        <div class="details-content">
+          Po pierwsze: <span class="math">21,2 cm</span> to odległość między <em>dwoma</em> prążkami III rzędu, więc od środka jest <span class="math">y<sub>3</sub> = 10,6 cm</span>. Po drugie: kąt wynosi prawie <strong>28°</strong> — w żadnym razie nie wolno pisać <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>! Użyj Pitagorasa!
+        </div>
+      </details>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>1. Stała siatki <span class="math">d</span>:</strong><br>
+            <span class="math">d = <span class="frac"><span>1 mm</span><span>400</span></span> = 0,0025 mm = 2,5 μm = 2500 nm</span>.
+          </div>
+          <div class="sol-step">
+            <strong>2. Odległość od środka i sinus kąta (bez przybliżeń!):</strong><br>
+            <span class="math">y<sub>3</sub> = <span class="frac"><span>21,2 cm</span><span>2</span></span> = 10,6 cm</span>, &nbsp;<span class="math">x = 20 cm</span>.<br>
+            Przeciwprostokątna: <span class="math">√(x² + y<sub>3</sub>²) = √(20² + 10,6²) = √(400 + 112,36) = √512,36 ≈ 22,635 cm</span>.<br>
+            <span class="math"><span class="rm">sin</span> α<sub>3</sub> = <span class="frac"><span>10,6</span><span>22,635</span></span> ≈ 0,4683</span> &nbsp;(odpowiada to kątowi <span class="math">α<sub>3</sub> ≈ 27,92°</span>).
+          </div>
+          <div class="sol-step">
+            <strong>3. Długość fali <span class="math">λ</span> (dla <span class="math">n = 3</span>):</strong><br>
+            <span class="math">d · <span class="rm">sin</span> α<sub>3</sub> = 3 · λ</span> &nbsp;⇒&nbsp; <span class="math">λ = <span class="frac"><span>2500 nm · 0,4683</span><span>3</span></span> ≈ </span> <span class="ans-chip">390 nm (3,9 · 10⁻⁷ m)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.7 -->
+  <article class="task-card" data-cat="siatka" data-task="3.7">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.7</span>
+        <span class="task-cat">Siatka dyfrakcyjna • Porównanie</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.7"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na siatkę dyfrakcyjną pada prostopadle wiązka światła o długości fali <span class="math">λ<sub>1</sub> = 490 nm</span> i daje na ekranie dziewięć prążków. Oblicz długość fali światła monochromatycznego, które po przejściu przez tę siatkę daje na ekranie tylko siedem prążków, przy czym kąt między kierunkiem pierwotnym wiązki i promieniem, który w wyniku interferencji daje prążek maksymalnego rzędu, w obu przypadkach jest taki sam.</p>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>1. Wyznaczamy rzędy maksymalne z liczby prążków (<span class="math">2n<sub>max</sub> + 1</span>):</strong><br>
+            • Pierwsze światło daje 9 prążków (1 zerowy + po 4 z każdej strony): <span class="math">2n<sub>1</sub> + 1 = 9 ⇒ n<sub>1</sub> = 4</span>.<br>
+            • Drugie światło daje 7 prążków (1 zerowy + po 3 z każdej strony): <span class="math">2n<sub>2</sub> + 1 = 7 ⇒ n<sub>2</sub> = 3</span>.
+          </div>
+          <div class="sol-step">
+            <strong>2. Porównujemy równania siatki:</strong><br>
+            Ta sama siatka (<span class="math">d</span>) i ten sam kąt maksymalnego rzędu (<span class="math">α<sub>max</sub></span>), więc:<br>
+            <span class="math">d · <span class="rm">sin</span> α<sub>max</sub> = n<sub>1</sub> · λ<sub>1</sub></span> &nbsp;oraz&nbsp; <span class="math">d · <span class="rm">sin</span> α<sub>max</sub> = n<sub>2</sub> · λ<sub>2</sub></span>.<br>
+            Przyrównujemy prawe strony: <span class="math">4 · λ<sub>1</sub> = 3 · λ<sub>2</sub></span>.<br>
+            <span class="math">λ<sub>2</sub> = <span class="frac"><span>4</span><span>3</span></span> · 490 nm ≈ </span> <span class="ans-chip">653 nm (653,3 nm)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.8 -->
+  <article class="task-card" data-cat="siatka" data-task="3.8">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.8</span>
+        <span class="task-cat">Siatka dyfrakcyjna • Ograniczony ekran</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.8"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Siatka dyfrakcyjna ma <span class="math">250</span> rys na jednym milimetrze. Na siatkę pada prostopadle równoległa wiązka światła żółtego o długości fali <span class="math">590 nm</span>. Oblicz:</p>
+      <ol type="a">
+        <li>stałą siatki dyfrakcyjnej;</li>
+        <li>kąty, dla których wystąpią na ekranie jasne prążki I i II rzędu;</li>
+        <li>maksymalny rząd prążków, które zobaczymy na płaskim ekranie o takiej szerokości, że mogą się na nim znaleźć prążki ugięte najwyżej pod kątem <span class="math">60°</span>;</li>
+        <li>kąt, pod którym zaobserwujemy ostatni widoczny na ekranie prążek.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Stała siatki:</strong><br>
+            <span class="math">d = <span class="frac"><span>1 mm</span><span>250</span></span> = 0,004 mm = </span> <span class="ans-chip">4 μm (4 · 10⁻⁶ m = 4000 nm)</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Kąty dla I i II rzędu:</strong><br>
+            • Dla <span class="math">n = 1</span>: <span class="math"><span class="rm">sin</span> α<sub>1</sub> = <span class="frac"><span>590 nm</span><span>4000 nm</span></span> = 0,1475</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₁ ≈ 8,5° (8,48°)</span><br>
+            • Dla <span class="math">n = 2</span>: <span class="math"><span class="rm">sin</span> α<sub>2</sub> = <span class="frac"><span>2 · 590 nm</span><span>4000 nm</span></span> = 0,295</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₂ ≈ 17,2° (17,16°)</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Maksymalny rząd prążków przy <span class="math">α ≤ 60°</span>:</strong><br>
+            <span class="math">n · λ ≤ d · <span class="rm">sin</span> 60°</span> &nbsp;⇒&nbsp; <span class="math">n ≤ <span class="frac"><span>4000 · 0,8660</span><span>590</span></span> ≈ 5,87</span>.<br>
+            Ponieważ <span class="math">n</span> musi być liczbą całkowitą i zaokrąglamy zawsze <strong>w dół</strong>: <span class="ans-chip">n_max = 5 (V rząd)</span>
+          </div>
+          <div class="sol-step">
+            <strong>d) Kąt ostatniego widocznego prążka (<span class="math">n = 5</span>):</strong><br>
+            <span class="math"><span class="rm">sin</span> α<sub>5</sub> = <span class="frac"><span>5 · 590 nm</span><span>4000 nm</span></span> = 0,7375</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₅ ≈ 47,5° (47,52°)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.9 -->
+  <article class="task-card" data-cat="pf" data-task="3.9">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.9</span>
+        <span class="task-cat">Prawda / Fałsz • Siatka</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.9"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Oceń prawdziwość podanych dokończeń zdania. Wskaż <strong>P</strong>, jeśli dokończenie jest prawdziwe, albo <strong>F</strong>, jeśli jest fałszywe.</p>
+      <p><strong>O liczbie prążków interferencyjnych powstałych na ekranie po przejściu światła przez siatkę dyfrakcyjną decyduje:</strong></p>
+      <table class="pf-table">
+        <thead><tr><th>#</th><th>Dokończenie zdania</th><th>Ocena</th></tr></thead>
+        <tbody>
+          <tr data-ans="F">
+            <td>1.</td>
+            <td>odległość ekranu od siatki dyfrakcyjnej.
+              <div class="pf-feedback"><strong>Fałsz!</strong> Przy wystarczająco szerokim ekranie odległość zmienia tylko rozstaw prążków, a nie ich maksymalną liczbę (decyduje wyłącznie stosunek d/λ).</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="P">
+            <td>2.</td>
+            <td>stała siatki dyfrakcyjnej.
+              <div class="pf-feedback"><strong>Prawda!</strong> n_max = ⌊d / λ⌋, więc stała siatki d decyduje bezpośrednio.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="P">
+            <td>3.</td>
+            <td>długość fali świetlnej padającej na siatkę.
+              <div class="pf-feedback"><strong>Prawda!</strong> Im krótsza fala λ, tym więcej prążków mieści się w warunku sin α &lt; 1.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="F">
+            <td>4.</td>
+            <td>odległość źródła światła od siatki dyfrakcyjnej.
+              <div class="pf-feedback"><strong>Fałsz!</strong> Nie występuje we wzorze d·sin α = n·λ.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <details class="sol-box">
+        <summary>Pokaż klucz odpowiedzi</summary>
+        <div class="details-content">
+          <span class="ans-chip">1. F &nbsp;|&nbsp; 2. P &nbsp;|&nbsp; 3. P &nbsp;|&nbsp; 4. F</span>
+          <p style="margin-top:8px;">Uzasadnienie: W modelu ogólnym (duży ekran) warunek istnienia prążków to <span class="math">n &lt; d/λ</span> — zależą więc wyłącznie <span class="math">d</span> i <span class="math">λ</span>.</p>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.10 -->
+  <article class="task-card" data-cat="pf" data-task="3.10">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.10</span>
+        <span class="task-cat">Prawda / Fałsz + Obliczenie</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.10"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Oceń prawdziwość podanych dokończeń zdania. Wskaż <strong>P</strong>, jeśli dokończenie jest prawdziwe, albo <strong>F</strong>, jeśli jest fałszywe.</p>
+      <p><strong>Na siatkę dyfrakcyjną pada równoległa wiązka światła niebieskiego o długości fali <span class="math">470 nm</span>. Stała siatki wynosi <span class="math">2 · 10<sup>−6</sup> m</span>. Na bardzo szerokim ekranie, umieszczonym naprzeciwko siatki równolegle do niej, powstanie:</strong></p>
+      <table class="pf-table">
+        <thead><tr><th>#</th><th>Dokończenie zdania</th><th>Ocena</th></tr></thead>
+        <tbody>
+          <tr data-ans="P">
+            <td>1.</td>
+            <td>dziewięć niebieskich prążków.
+              <div class="pf-feedback"><strong>Prawda!</strong> n_max = ⌊2000 / 470⌋ = ⌊4,26⌋ = 4 ⇒ 2·4 + 1 = 9 prążków.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="F">
+            <td>2.</td>
+            <td>prążek biały zerowego rzędu i po każdej stronie prążki niebieskie.
+              <div class="pf-feedback"><strong>Fałsz!</strong> Światło jest niebieskie, więc prążek zerowy też jest niebieski (nie ma skąd wziąć się biały).</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="F">
+            <td>3.</td>
+            <td>tylko prążek niebieski zerowego rzędu.
+              <div class="pf-feedback"><strong>Fałsz!</strong> Oprócz zerowego powstają też rzędy ±1, ±2, ±3, ±4.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+          <tr data-ans="P">
+            <td>4.</td>
+            <td>prążek niebieski zerowego rzędu i po każdej stronie cztery prążki niebieskie.
+              <div class="pf-feedback"><strong>Prawda!</strong> 1 zerowy + 4 z lewej + 4 z prawej = 9 prążków niebieskich.</div>
+            </td>
+            <td class="pf-btn-cell"><button type="button" class="pf-btn" data-val="P">P</button><button type="button" class="pf-btn" data-val="F">F</button></td>
+          </tr>
+        </tbody>
+      </table>
+      <details class="sol-box">
+        <summary>Pokaż pełne obliczenie i klucz</summary>
+        <div class="details-content">
+          <p><span class="math">d = 2 · 10<sup>−6</sup> m = 2000 nm</span>, &nbsp;<span class="math">λ = 470 nm</span>.</p>
+          <p><span class="math">n<sub>max</sub> = ⌊ <span class="frac"><span>2000</span><span>470</span></span> ⌋ = ⌊4,255⌋ = 4</span> ⇒ wszystkie prążki: <span class="math">2·4 + 1 = 9</span> (zerowy niebieski + po 4 niebieskie z każdej strony).</p>
+          <span class="ans-chip">1. P &nbsp;|&nbsp; 2. F &nbsp;|&nbsp; 3. F &nbsp;|&nbsp; 4. P</span>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.11 -->
+  <article class="task-card" data-cat="woda" data-task="3.11">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.11</span>
+        <span class="task-cat">Siatka w powietrzu i w wodzie</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.11"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>W powietrzu na siatkę dyfrakcyjną, mającą <span class="math">500</span> rys na <span class="math">1 mm</span>, pada prostopadle wiązka światła o długości fali <span class="math">550 nm</span>.</p>
+      <ol type="a">
+        <li>Oblicz kąt między kierunkiem pierwotnym wiązki i promieniem, który w wyniku interferencji z promieniami biegnącymi od pozostałych szczelin daje prążek II rzędu.</li>
+      </ol>
+      <p>Gdy tę samą siatkę dyfrakcyjną z ekranem zanurzono w wodzie, to na ekranie (o odpowiedniej szerokości) otrzymano w sumie siedem prążków interferencyjnych.</p>
+      <ol type="a" start="2">
+        <li>Oblicz kąt ugięcia dla ostatniego prążka widocznego blisko brzegu ekranu. Szybkość rozchodzenia się światła w wodzie jest równa <span class="math">2,25 · 10<sup>8</sup> m/s</span>.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) W powietrzu (<span class="math">n = 2</span>):</strong><br>
+            Stała siatki: <span class="math">d = <span class="frac"><span>1 mm</span><span>500</span></span> = 2 μm = 2000 nm</span>.<br>
+            <span class="math"><span class="rm">sin</span> α<sub>2</sub> = <span class="frac"><span>2 · λ</span><span>d</span></span> = <span class="frac"><span>2 · 550 nm</span><span>2000 nm</span></span> = 0,55</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₂ ≈ 33,4° (33,37°)</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Po zanurzeniu w wodzie:</strong><br>
+            Częstotliwość <span class="math">f</span> się nie zmienia, więc długość fali w wodzie maleje proporcjonalnie do prędkości:<br>
+            <span class="math">λ<sub>w</sub> = λ · <span class="frac"><span>v</span><span>c</span></span> = 550 nm · <span class="frac"><span>2,25 · 10<sup>8</sup></span><span>3 · 10<sup>8</sup></span></span> = 550 nm · 0,75 = 412,5 nm</span>.<br>
+            Na ekranie widać w sumie <strong>7 prążków</strong>: <span class="math">2n<sub>max</sub> + 1 = 7 ⇒ n<sub>max</sub> = 3</span> (ostatni prążek jest III rzędu!).<br>
+            <span class="math"><span class="rm">sin</span> α<sub>3</sub> = <span class="frac"><span>3 · λ<sub>w</sub></span><span>d</span></span> = <span class="frac"><span>3 · 412,5 nm</span><span>2000 nm</span></span> = 0,61875</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₃ ≈ 38,2° (38,22°)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.12 -->
+  <article class="task-card" data-cat="woda" data-task="3.12">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.12</span>
+        <span class="task-cat">Akwarium • Kluczowe zadanie!</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.12"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Światło o długości fali równej w przybliżeniu <span class="math">633 nm</span>, wysyłane przez laser helowo-neonowy, padało prostopadle na siatkę dyfrakcyjną <span class="math">S</span> umocowaną na środku wewnętrznej ścianki pustego akwarium. Do przeciwległej ścianki akwarium przyklejono na wysokości siatki ekran z kalki technicznej, pokrywający całą szerokość ścianki. Siatka miała <span class="math">200</span> rys na <span class="math">1 mm</span>. Rozmiary akwarium podano na rysunku.</p>
+
+      <div class="grid-2">
+        <div class="lab-panel" style="margin:0; padding:12px;">
+          <svg viewBox="0 0 360 205" role="img" aria-label="Rysunek 3D akwarium ze zbioru zadań">
+            <!-- Aquarium wireframe -->
+            <polygon points="35,165 200,165 305,95 140,95" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <rect x="35" y="105" width="165" height="60" fill="rgba(56,189,248,0.06)" stroke="#94a3b8" stroke-width="1.6"/>
+            <polygon points="35,105 140,35 305,35 200,105" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <polygon points="200,105 305,35 305,95 200,165" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+            <line x1="140" y1="35" x2="140" y2="95" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <!-- Screen on left wall -->
+            <polygon points="35,120 140,50 140,75 35,145" fill="rgba(226,232,240,0.22)" stroke="#e2e8f0" stroke-width="1.3"/>
+            <text x="68" y="138" fill="#f8fafc" font-size="11.5" font-weight="700">ekran</text>
+            <!-- Grating S on right wall -->
+            <polygon points="236,92 268,70 268,94 236,116" fill="#334155" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="252" y="64" fill="#f8fafc" font-size="12" font-weight="700">S</text>
+            <!-- Laser rays -->
+            <line x1="335" y1="90" x2="252" y2="90" stroke="#ef4444" stroke-width="2.2"/>
+            <line x1="335" y1="100" x2="252" y2="100" stroke="#ef4444" stroke-width="2.2"/>
+            <text x="285" y="118" fill="#f87171" font-size="11">światło lasera</text>
+            <!-- Dimensions -->
+            <line x1="35" y1="96" x2="140" y2="26" stroke="#38bdf8" stroke-width="1.4"/>
+            <text x="72" y="55" fill="#38bdf8" font-size="12" font-weight="700">1 m</text>
+            <line x1="140" y1="22" x2="305" y2="22" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="222" y="16" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">0,5 m</text>
+          </svg>
+          <div class="lab-caption">Widok ze zbioru: ekran ma szerokość 1 m, odległość do siatki x = 0,5 m.</div>
+        </div>
+
+        <div class="lab-panel" style="margin:0; padding:12px;">
+          <svg viewBox="0 0 360 205" role="img" aria-label="Rzut z góry na akwarium pokazujący kąt graniczny 45 stopni">
+            <rect x="75" y="22" width="130" height="160" fill="rgba(14,165,233,0.08)" stroke="#94a3b8" stroke-width="1.8"/>
+            <!-- Screen -->
+            <line x1="75" y1="22" x2="75" y2="182" stroke="#f8fafc" stroke-width="4"/>
+            <text x="58" y="105" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="end">ekran</text>
+            <text x="58" y="120" fill="#38bdf8" font-size="11" text-anchor="end">(1 m)</text>
+            <!-- Grating S -->
+            <line x1="205" y1="88" x2="205" y2="116" stroke="#fbbf24" stroke-width="5"/>
+            <text x="220" y="106" fill="#fbbf24" font-size="12" font-weight="700">S</text>
+            <!-- Center axis -->
+            <line x1="75" y1="102" x2="285" y2="102" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <!-- Max angle rays to edges -->
+            <line x1="205" y1="102" x2="75" y2="22" stroke="#34d399" stroke-width="2"/>
+            <line x1="205" y1="102" x2="75" y2="182" stroke="#34d399" stroke-width="2"/>
+            <!-- Angle 45 -->
+            <path d="M155,102 A50,50 0 0,1 163,75" fill="none" stroke="#34d399" stroke-width="2"/>
+            <text x="150" y="64" fill="#34d399" font-size="12" font-weight="700">α_max = 45°</text>
+            <!-- Half width -->
+            <text x="95" y="62" fill="#38bdf8" font-size="11">0,5 m</text>
+            <text x="140" y="196" fill="#fbbf24" font-size="11.5" font-weight="700" text-anchor="middle">x = 0,5 m</text>
+          </svg>
+          <div class="lab-caption">Rzut z góry wszystko wyjaśnia! Połowa ekranu = 0,5 m i x = 0,5 m ⇒ kąt skrajny to dokładnie 45°.</div>
+        </div>
+      </div>
+
+      <p>Oblicz:</p>
+      <ol type="a">
+        <li>stałą siatki dyfrakcyjnej w mikrometrach;</li>
+        <li>odległość od prążka zerowego jasnych prążków I rzędu obserwowanych na ekranie;</li>
+        <li>liczbę wszystkich jasnych prążków obserwowanych na ekranie.</li>
+      </ol>
+      <p>Następnie akwarium wypełniono wodą.</p>
+      <ol type="a" start="4">
+        <li>Opisz, jak ten fakt wpłynął na obraz interferencyjny (układ prążków) na ekranie; podaj uzasadnienie. Szybkość światła w wodzie jest równa <span class="math">2,25 · 10<sup>8</sup> m/s</span>.</li>
+        <li>Oblicz, w jakiej odległości od prążka zerowego wystąpiły tym razem jasne prążki I rzędu.</li>
+        <li>Oblicz maksymalny rząd jasnego prążka widocznego na ekranie.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku (a–f)</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Stała siatki w mikrometrach:</strong><br>
+            <span class="math">d = <span class="frac"><span>1 mm</span><span>200</span></span> = 0,005 mm = </span> <span class="ans-chip">5 μm</span> &nbsp;(<span class="math">5000 nm</span>)
+          </div>
+          <div class="sol-step">
+            <strong>b) Odległość prążków I rzędu od środka (powietrze):</strong><br>
+            <span class="math"><span class="rm">sin</span> α<sub>1</sub> = <span class="frac"><span>λ</span><span>d</span></span> = <span class="frac"><span>633 nm</span><span>5000 nm</span></span> = 0,1266</span> ⇒ <span class="math">α<sub>1</sub> ≈ 7,27°</span>.<br>
+            <span class="math">y<sub>1</sub> = x · <span class="rm">tg</span> α<sub>1</sub> = 0,5 m · <span class="rm">tg</span>(7,27°) ≈ 0,0638 m = </span> <span class="ans-chip">6,38 cm</span><br>
+            <small style="color:var(--ink-muted)">(Z przybliżenia małych kątów sin α ≈ tg α wyszłoby 6,33 cm).</small>
+          </div>
+          <div class="sol-step">
+            <strong>c) Liczba wszystkich jasnych prążków na ekranie:</strong><br>
+            Połowa szerokości ekranu to <span class="math">0,5 m</span>, odległość od siatki <span class="math">x = 0,5 m</span> ⇒ maksymalny kąt na brzegu ekranu spełnia <span class="math"><span class="rm">tg</span> α<sub>max</sub> = <span class="frac"><span>0,5</span><span>0,5</span></span> = 1</span>, czyli <span class="math">α<sub>max</sub> = 45°</span> (<span class="math"><span class="rm">sin</span> 45° = <span class="frac"><span>√2</span><span>2</span></span> ≈ 0,7071</span>).<br>
+            <span class="math">n ≤ <span class="frac"><span>d · <span class="rm">sin</span> 45°</span><span>λ</span></span> = <span class="frac"><span>5000 · 0,7071</span><span>633</span></span> ≈ 5,59 ⇒ n<sub>max</sub> = 5</span>.<br>
+            Wszystkich prążków (razem z zerowym): <span class="math">N = 2·5 + 1 = </span> <span class="ans-chip">11 prążków</span>
+          </div>
+          <div class="sol-step">
+            <strong>d) Wpływ wypełnienia wodą + uzasadnienie:</strong><br>
+            Po napełnieniu wodą <strong>częstotliwość fali nie zmienia się</strong>, natomiast <strong>prędkość światła maleje</strong> (<span class="math">v &lt; c</span>), więc <strong>maleje długość fali</strong> (<span class="math">λ<sub>w</sub> = λ·<span class="frac"><span>v</span><span>c</span></span> = 474,75 nm</span>). Z warunku <span class="math"><span class="rm">sin</span> α<sub>n</sub> = <span class="frac"><span>n · λ<sub>w</sub></span><span>d</span></span></span> wynika, że kąty ugięcia maleją ⇒ <span class="ans-chip">prążki zbliżają się do prążka zerowego (zagęszczają się), a na ekranie pojawia się więcej prążków wyższych rzędów.</span>
+          </div>
+          <div class="sol-step">
+            <strong>e) Odległość prążków I rzędu w wodzie:</strong><br>
+            <span class="math">λ<sub>w</sub> = 633 nm · <span class="frac"><span>2,25 · 10<sup>8</sup></span><span>3 · 10<sup>8</sup></span></span> = 474,75 nm</span>.<br>
+            <span class="math"><span class="rm">sin</span> α<sub>1w</sub> = <span class="frac"><span>474,75</span><span>5000</span></span> = 0,09495</span> ⇒ <span class="math">α<sub>1w</sub> ≈ 5,45°</span>.<br>
+            <span class="math">y<sub>1w</sub> = 0,5 m · <span class="rm">tg</span>(5,45°) ≈ 0,0477 m = </span> <span class="ans-chip">4,77 cm</span> <small style="color:var(--ink-muted)">(z małych kątów: 4,75 cm)</small>
+          </div>
+          <div class="sol-step">
+            <strong>f) Maksymalny rząd jasnego prążka w wodzie:</strong><br>
+            Ekran nadal ogranicza kąt do <span class="math">45°</span> (<span class="math"><span class="rm">sin</span> 45° ≈ 0,7071</span>):<br>
+            <span class="math">n ≤ <span class="frac"><span>5000 · 0,7071</span><span>474,75</span></span> ≈ 7,45</span> ⇒ <span class="ans-chip">n_max = 7 (VII rząd, łącznie 15 prążków)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.13 -->
+  <article class="task-card" data-cat="warstwy" data-task="3.13">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.13</span>
+        <span class="task-cat">Cienkie warstwy • Błonka mydlana</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.13"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Błonkę mydlaną utrzymującą się na pierścieniu z drutu (na skutek napięcia powierzchniowego) oświetlamy prostopadłą do jej powierzchni wiązką światła żółtego o długości fali <span class="math">590 nm</span>. Oblicz najmniejszą i kolejną grubość błonki, jeśli w wyniku interferencji promieni odbitych od obu jej powierzchni otrzymujemy maksymalne wzmocnienie światła. Współczynnik załamania błonki jest równy <span class="math">1,33</span>.</p>
+      <p><em>Wskazówka: Jeśli światło pada na powierzchnię graniczną między dwoma ośrodkami o różnych współczynnikach załamania od strony ośrodka o mniejszym współczynniku załamania, to przy odbiciu następuje zmiana fazy o <span class="math">π</span>, co odpowiada połowie długości fali.</em></p>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>1. Analiza odbić:</strong><br>
+            • Górna powierzchnia (powietrze <span class="math">1,00</span> → błonka <span class="math">1,33</span>): odbicie od ośrodka gęstszego ⇒ <strong>jest skok fazy o <span class="math">π</span> (czyli <span class="math">+λ/2</span>)</strong>.<br>
+            • Dolna powierzchnia (błonka <span class="math">1,33</span> → powietrze <span class="math">1,00</span>): odbicie od ośrodka rzadszego ⇒ <strong>brak skoku fazy</strong>.
+          </div>
+          <div class="sol-step">
+            <strong>2. Warunek maksymalnego wzmocnienia:</strong><br>
+            Ponieważ pierwszy promień zyskał pół fali przy odbiciu, droga optyczna drugiego promienia (<span class="math">2ng</span>) też musi być połówkową wielokrotnością <span class="math">λ</span>, żeby oba promienie wyszły w tej samej fazie:<br>
+            <span class="math">2 · n · g = (m + <span class="frac"><span>1</span><span>2</span></span>) · λ</span> &nbsp;⇒&nbsp; <span class="math">g = <span class="frac"><span>(2m + 1) · λ</span><span>4 · n</span></span></span> &nbsp;dla <span class="math">m = 0, 1, 2…</span>
+          </div>
+          <div class="sol-step">
+            <strong>3. Najmniejsza i kolejna grubość:</strong><br>
+            • Dla <span class="math">m = 0</span>: <span class="math">g<sub>1</sub> = <span class="frac"><span>590 nm</span><span>4 · 1,33</span></span> = <span class="frac"><span>590 nm</span><span>5,32</span></span> ≈ </span> <span class="ans-chip">110,9 nm (≈ 111 nm)</span><br>
+            • Dla <span class="math">m = 1</span>: <span class="math">g<sub>2</sub> = 3 · g<sub>1</sub> = <span class="frac"><span>3 · 590 nm</span><span>5,32</span></span> ≈ </span> <span class="ans-chip">332,7 nm (≈ 333 nm)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE 3.14 -->
+  <article class="task-card" data-cat="warstwy" data-task="3.14">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge">Zadanie 3.14</span>
+        <span class="task-cat">Cienkie warstwy • Lód na szkle</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="3.14"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na płytkę szklaną pokrytą cienką warstwą lodu pada prostopadle wiązka światła białego. Dla pewnych grubości warstwy lodu w świetle odbitym od lodu i od szkła brakuje czerwieni o długości fali <span class="math">700 nm</span>. Oblicz:</p>
+      <ol type="a">
+        <li>współczynnik załamania lodu, jeśli minimalna grubość warstwy, dla której zachodzi opisane zjawisko, jest równa <span class="math">134,5 nm</span> (skorzystaj z informacji, że współczynnik załamania lodu jest mniejszy od współczynnika załamania szkła);</li>
+        <li>dwie kolejne grubości warstwy lodu, dla których zachodzi to zjawisko.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>1. Analiza odbić i warunek wygaszenia:</strong><br>
+            Mamy <span class="math">1 &lt; n<sub>lodu</sub> &lt; n<sub>szkła</sub></span>, więc przy <strong>obu</strong> odbiciach (powietrze→lód oraz lód→szkło) światło odbija się od ośrodka gęstszego. Oba promienie dostają skok fazy <span class="math">π</span> — więc <strong>skoki się znoszą</strong>!<br>
+            „Brakuje czerwieni” oznacza <strong>wygaszenie</strong> dla <span class="math">λ = 700 nm</span>:<br>
+            <span class="math">2 · n<sub>lodu</sub> · g = (m + <span class="frac"><span>1</span><span>2</span></span>) · λ</span> &nbsp;⇒&nbsp; <span class="math">g = <span class="frac"><span>(2m + 1) · λ</span><span>4 · n<sub>lodu</sub></span></span></span> &nbsp;dla <span class="math">m = 0, 1, 2…</span>
+          </div>
+          <div class="sol-step">
+            <strong>a) Współczynnik załamania lodu (minimalna grubość dla <span class="math">m = 0</span>):</strong><br>
+            <span class="math">g<sub>1</sub> = <span class="frac"><span>λ</span><span>4 · n<sub>lodu</sub></span></span></span> &nbsp;⇒&nbsp; <span class="math">n<sub>lodu</sub> = <span class="frac"><span>λ</span><span>4 · g<sub>1</sub></span></span> = <span class="frac"><span>700 nm</span><span>4 · 134,5 nm</span></span> = <span class="frac"><span>700</span><span>538</span></span> ≈ </span> <span class="ans-chip">1,30 (1,301)</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Dwie kolejne grubości (<span class="math">m = 1</span> i <span class="math">m = 2</span>):</strong><br>
+            • Dla <span class="math">m = 1</span>: <span class="math">g<sub>2</sub> = 3 · g<sub>1</sub> = 3 · 134,5 nm = </span> <span class="ans-chip">403,5 nm</span><br>
+            • Dla <span class="math">m = 2</span>: <span class="math">g<sub>3</sub> = 5 · g<sub>1</sub> = 5 · 134,5 nm = </span> <span class="ans-chip">672,5 nm</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- TRENING OTWARTY D1–D8 -->
+  <div class="training-banner" id="trening">
+    <h3>Trening otwarty przed sprawdzianem (Zadania D1–D8 na wzór zbioru)</h3>
+    <p>Poniżej masz 8 dodatkowych zadań otwartych o dokładnie tym samym profilu, co zadania ze zbioru (Young, duże kąty na siatce, pokrywanie się prążków, nieznana ciecz, akwarium, wygaszanie w błonce i powłoka antyrefleksyjna). Spróbuj najpierw policzyć sam na kartce, a potem otwórz rozwiązanie!</p>
+  </div>
+
+  <!-- ZADANIE D1 -->
+  <article class="task-card" data-cat="young" data-kind="trening" data-task="D1">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D1</span>
+        <span class="task-cat">Trening otwarty • Young (na wzór 3.2–3.3)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D1"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>W doświadczeniu Younga oświetlono dwie wąskie szczeliny światłem zielonym o długości fali <span class="math">λ = 500 nm</span>. Na ekranie oddalonym od szczelin o <span class="math">x = 1,2 m</span> odległość między dwoma symetrycznymi prążkami <strong>II rzędu</strong> (po obu stronach prążka zerowego) wyniosła <span class="math">Δy<sub>2</sub> = 12 mm</span>.</p>
+      <ol type="a">
+        <li>Wyprowadź wzór pozwalający obliczyć odległość <span class="math">d</span> między szczelinami w zależności od <span class="math">λ</span>, <span class="math">x</span> i <span class="math">Δy<sub>2</sub></span> (przyjmij przybliżenie małych kątów <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>).</li>
+        <li>Oblicz odległość <span class="math">d</span> między szczelinami w milimetrach.</li>
+        <li>O ile milimetrów zmniejszy się odległość <span class="math">Δy<sub>2</sub></span>, jeśli w tym samym układzie zamiast światła zielonego użyjemy fioletowego o długości fali <span class="math">λ<sub>f</sub> = 400 nm</span>?</li>
+      </ol>
+
+      <details class="hint-box">
+        <summary>Podpowiedź wykładowcy</summary>
+        <div class="details-content">
+          Uważaj podwójnie: po pierwsze to <strong>II rząd</strong> (<span class="math">n = 2</span>), więc <span class="math">y<sub>2</sub> = <span class="frac"><span>2λx</span><span>d</span></span></span>. Po drugie <span class="math">Δy<sub>2</sub></span> to odległość między lewym i prawym prążkiem II rzędu, więc <span class="math">Δy<sub>2</sub> = 2·y<sub>2</sub> = <span class="frac"><span>4λx</span><span>d</span></span></span>!
+        </div>
+      </details>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Wyprowadzenie wzoru na <span class="math">d</span>:</strong><br>
+            Dla prążka II rzędu (<span class="math">n = 2</span>): <span class="math">d · <span class="rm">sin</span> α<sub>2</sub> = 2λ</span> oraz <span class="math"><span class="rm">tg</span> α<sub>2</sub> = <span class="frac"><span>y<sub>2</sub></span><span>x</span></span></span>.<br>
+            Dla małych kątów (<span class="math"><span class="rm">sin</span> α<sub>2</sub> ≈ <span class="rm">tg</span> α<sub>2</sub></span>): <span class="math">y<sub>2</sub> = <span class="frac"><span>2 · λ · x</span><span>d</span></span></span>.<br>
+            Ponieważ odległość między dwoma symetrycznymi prążkami II rzędu wynosi <span class="math">Δy<sub>2</sub> = 2 · y<sub>2</sub></span>, otrzymujemy:<br>
+            <span class="math">Δy<sub>2</sub> = <span class="frac"><span>4 · λ · x</span><span>d</span></span></span> &nbsp;⇒&nbsp; <span class="ans-chip"><span class="math">d = <span class="frac"><span>4 · λ · x</span><span>Δy<sub>2</sub></span></span></span></span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Odległość między szczelinami <span class="math">d</span>:</strong><br>
+            Dane: <span class="math">λ = 500 nm = 5 · 10<sup>−7</sup> m</span>, &nbsp;<span class="math">x = 1,2 m</span>, &nbsp;<span class="math">Δy<sub>2</sub> = 12 mm = 1,2 · 10<sup>−2</sup> m</span>.<br>
+            <span class="math">d = <span class="frac"><span>4 · 5 · 10<sup>−7</sup> m · 1,2 m</span><span>1,2 · 10<sup>−2</sup> m</span></span> = 2 · 10<sup>−4</sup> m = </span> <span class="ans-chip">0,2 mm</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Zmiana odległości dla światła fioletowego (<span class="math">λ<sub>f</sub> = 400 nm</span>):</strong><br>
+            <span class="math">Δy<sub>2f</sub> = <span class="frac"><span>4 · 4 · 10<sup>−7</sup> · 1,2</span><span>2 · 10<sup>−4</sup></span></span> = 9,6 · 10<sup>−3</sup> m = 9,6 mm</span>.<br>
+            Zmniejszenie odległości: <span class="math">12 mm − 9,6 mm = </span> <span class="ans-chip">2,4 mm</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D2 -->
+  <article class="task-card" data-cat="siatka" data-kind="trening" data-task="D2">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D2</span>
+        <span class="task-cat">Trening otwarty • Siatka + duży kąt (na wzór 3.4 i 3.6)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D2"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na siatkę dyfrakcyjną mającą <span class="math">500</span> rys na <span class="math">1 mm</span> pada prostopadle wiązka światła monochromatycznego. Ekran ustawiono równolegle do siatki w odległości <span class="math">x = 40 cm</span>. Odległość między symetrycznymi prążkami <strong>II rzędu</strong> na ekranie wynosi <span class="math">60 cm</span>.</p>
+
+      <div class="lab-panel" style="padding:12px;">
+        <svg viewBox="0 0 700 165" role="img" aria-label="Geometria zadania D2: odległość do ekranu 40 cm, odległość między prążkami II rzędu 60 cm">
+          <line x1="90" y1="82" x2="540" y2="82" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5"/>
+          <line x1="90" y1="18" x2="90" y2="146" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8,4"/>
+          <line x1="90" y1="82" x2="540" y2="22" stroke="#fb923c" stroke-width="2.4"/>
+          <line x1="90" y1="82" x2="540" y2="142" stroke="#fb923c" stroke-width="2.4"/>
+          <rect x="540" y="12" width="10" height="140" fill="#1e293b" stroke="#64748b"/>
+          <circle cx="545" cy="22" r="5" fill="#fb923c"/><circle cx="545" cy="82" r="4" fill="#94a3b8"/><circle cx="545" cy="142" r="5" fill="#fb923c"/>
+          <text x="560" y="26" fill="#f8fafc" font-size="12">II (+2)</text>
+          <text x="560" y="86" fill="#94a3b8" font-size="12">0</text>
+          <text x="560" y="146" fill="#f8fafc" font-size="12">II (-2)</text>
+          <text x="315" y="99" fill="#e2e8f0" font-size="13" text-anchor="middle">x = 40 cm</text>
+          <text x="526" y="54" fill="#38bdf8" font-size="13" text-anchor="end">y₂ = 30 cm</text>
+          <line x1="620" y1="22" x2="620" y2="142" stroke="#fbbf24" stroke-width="1.8"/>
+          <text x="632" y="86" fill="#fbbf24" font-size="13" font-weight="700">60 cm</text>
+          <text x="185" y="75" fill="#38bdf8" font-size="13">α₂ ≈ 36,9°</text>
+        </svg>
+      </div>
+
+      <ol type="a">
+        <li>Oblicz kąt ugięcia <span class="math">α<sub>2</sub></span> promieni tworzących prążek II rzędu.</li>
+        <li>Wyjaśnij, dlaczego w tym zadaniu nie wolno stosować przybliżenia <span class="math"><span class="rm">sin</span> α ≈ <span class="rm">tg</span> α</span>, i oblicz dokładną długość fali <span class="math">λ</span> użytego światła.</li>
+        <li>Sprawdź obliczeniami, czy na bardzo szerokim ekranie powstanie jeszcze prążek III rzędu.</li>
+      </ol>
+
+      <details class="hint-box">
+        <summary>Podpowiedź wykładowcy</summary>
+        <div class="details-content">
+          Połowa odległości <span class="math">60 cm</span> to <span class="math">y<sub>2</sub> = 30 cm</span>. Przyprostokątne mają <span class="math">30 cm</span> i <span class="math">40 cm</span> — to słynny trójkąt egipski <span class="math">3–4–5</span>, więc przeciwprostokątna ma dokładnie <span class="math">50 cm</span>!
+        </div>
+      </details>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Kąt ugięcia <span class="math">α<sub>2</sub></span>:</strong><br>
+            Odległość prążka II rzędu od środka ekranu wynosi <span class="math">y<sub>2</sub> = <span class="frac"><span>60 cm</span><span>2</span></span> = 30 cm</span>.<br>
+            <span class="math"><span class="rm">tg</span> α<sub>2</sub> = <span class="frac"><span>30 cm</span><span>40 cm</span></span> = 0,75</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₂ = arctg(0,75) ≈ 36,87°</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Dlaczego bez przybliżenia i ile wynosi <span class="math">λ</span>:</strong><br>
+            Kąt <span class="math">36,87°</span> jest duży (<span class="math"><span class="rm">tg</span> α<sub>2</sub> = 0,75</span>, a <span class="math"><span class="rm">sin</span> α<sub>2</sub> = 0,60</span> — różnica wynosi aż 25%!). Przybliżenie małych kątów zaniżyłoby wynik albo zawyżyło go o 150 nm!<br>
+            Stała siatki: <span class="math">d = <span class="frac"><span>1 mm</span><span>500</span></span> = 2 μm = 2000 nm</span>.<br>
+            Z trójkąta prostokątnego (<span class="math">30, 40, 50 cm</span>): <span class="math"><span class="rm">sin</span> α<sub>2</sub> = <span class="frac"><span>30</span><span>√(40² + 30²)</span></span> = <span class="frac"><span>30</span><span>50</span></span> = 0,6</span>.<br>
+            Ze wzoru <span class="math">d · <span class="rm">sin</span> α<sub>2</sub> = 2λ</span>:<br>
+            <span class="math">λ = <span class="frac"><span>2000 nm · 0,6</span><span>2</span></span> = </span> <span class="ans-chip">600 nm (światło pomarańczowe)</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Czy powstanie prążek III rzędu?</strong><br>
+            Sprawdzamy warunek <span class="math"><span class="rm">sin</span> α<sub>3</sub> &lt; 1</span>:<br>
+            <span class="math"><span class="rm">sin</span> α<sub>3</sub> = <span class="frac"><span>3 · λ</span><span>d</span></span> = <span class="frac"><span>3 · 600 nm</span><span>2000 nm</span></span> = 0,9 &lt; 1</span>.<br>
+            <span class="ans-chip">TAK, powstanie pod kątem α₃ = arcsin(0,9) ≈ 64,16°.</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D3 -->
+  <article class="task-card" data-cat="siatka" data-kind="trening" data-task="D3">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D3</span>
+        <span class="task-cat">Trening otwarty • Rysy/mm i ekran (na wzór 3.5 i 3.8)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D3"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Wiązka światła lasera o długości fali <span class="math">λ = 625 nm</span> pada prostopadle na siatkę dyfrakcyjną. Prążek <strong>II rzędu</strong> powstaje pod kątem <span class="math">α<sub>2</sub> = 30°</span>.</p>
+      <ol type="a">
+        <li>Oblicz stałą siatki dyfrakcyjnej (w mikrometrach) oraz liczbę rys przypadających na <span class="math">1 mm</span> tej siatki.</li>
+        <li>Ile wszystkich jasnych prążków można zaobserwować na bardzo szerokim płaskim ekranie ustawionym równolegle do siatki?</li>
+        <li>Następnie naprzeciwko środka siatki ustawiono w odległości <span class="math">0,6 m</span> węższy ekran o całkowitej szerokości <span class="math">1,2 m</span>. Oblicz maksymalny rząd prążka widocznego na tym ekranie.</li>
+      </ol>
+
+      <details class="hint-box">
+        <summary>Podpowiedź wykładowcy</summary>
+        <div class="details-content">
+          W podpunkcie b) wyjdzie dokładnie <span class="math"><span class="rm">sin</span> α<sub>4</sub> = 1</span>. Zastanów się: czy promień ugięty pod kątem <span class="math">90°</span> (biegnący równolegle do siatki) kiedykolwiek dotrze do równoległego ekranu?
+        </div>
+      </details>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Stała siatki i gęstość rys:</strong><br>
+            Dla <span class="math">n = 2</span> i <span class="math"><span class="rm">sin</span> 30° = 0,5</span>:<br>
+            <span class="math">d = <span class="frac"><span>2 · λ</span><span><span class="rm">sin</span> 30°</span></span> = <span class="frac"><span>2 · 625 nm</span><span>0,5</span></span> = 2500 nm = </span> <span class="ans-chip">2,5 μm</span><br>
+            Liczba rys na <span class="math">1 mm</span> (<span class="math">1000 μm</span>): <span class="math">N = <span class="frac"><span>1000 μm</span><span>2,5 μm</span></span> = </span> <span class="ans-chip">400 rys / mm</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Liczba prążków na bardzo szerokim płaskim ekranie:</strong><br>
+            Aby wiązka trafiła na płaski ekran równoległy do siatki, musi być <span class="math">α &lt; 90°</span>, czyli <span class="math"><span class="rm">sin</span> α &lt; 1</span> (ostra nierówność!).<br>
+            <span class="math">n &lt; <span class="frac"><span>d</span><span>λ</span></span> = <span class="frac"><span>2500 nm</span><span>625 nm</span></span> = 4</span>.<br>
+            Dla <span class="math">n = 4</span> kąt wynosiłby <span class="math">90°</span> (promień ślizga się wzdłuż siatki i nie trafia w ekran), więc ostatni widoczny rząd to <span class="math">n<sub>max</sub> = 3</span>.<br>
+            Wszystkich prążków: <span class="math">2·3 + 1 = </span> <span class="ans-chip">7 prążków</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Maksymalny rząd na ekranie o szerokości <span class="math">1,2 m</span>:</strong><br>
+            Połowa ekranu to <span class="math">0,6 m</span>, odległość to <span class="math">0,6 m</span> ⇒ <span class="math"><span class="rm">tg</span> α<sub>max</sub> = <span class="frac"><span>0,6</span><span>0,6</span></span> = 1 ⇒ α<sub>max</sub> = 45°</span>.<br>
+            <span class="math">n ≤ <span class="frac"><span>d · <span class="rm">sin</span> 45°</span><span>λ</span></span> = <span class="frac"><span>2500 · 0,7071</span><span>625</span></span> ≈ 2,83</span> &nbsp;⇒&nbsp; <span class="ans-chip">n_max = 2 (II rząd)</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D4 -->
+  <article class="task-card" data-cat="siatka" data-kind="trening" data-task="D4">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D4</span>
+        <span class="task-cat">Trening otwarty • Dwie barwy (na wzór 3.7)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D4"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na siatkę dyfrakcyjną o stałej <span class="math">d = 3 μm</span> pada prostopadle wiązka złożona z dwóch barw światła: niebieskiej o długości fali <span class="math">λ<sub>1</sub> = 450 nm</span> oraz pewnej drugiej barwy o długości fali <span class="math">λ<sub>2</sub></span>. Zaobserwowano, że na ekranie prążek <strong>IV rzędu</strong> światła niebieskiego pokrywa się dokładnie z prążkiem <strong>III rzędu</strong> drugiej barwy.</p>
+      <ol type="a">
+        <li>Oblicz długość fali <span class="math">λ<sub>2</sub></span>.</li>
+        <li>Oblicz kąt ugięcia <span class="math">α</span>, pod którym oba te prążki się pokrywają.</li>
+        <li>Oblicz, ile wszystkich jasnych prążków każdej z tych barw powstanie na bardzo szerokim płaskim ekranie.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Długość fali <span class="math">λ<sub>2</sub></span>:</strong><br>
+            Skoro prążki wypadają w tym samym miejscu na ekranie, mają ten sam kąt ugięcia <span class="math">α</span>:<br>
+            <span class="math">d · <span class="rm">sin</span> α = 4 · λ<sub>1</sub></span> &nbsp;oraz&nbsp; <span class="math">d · <span class="rm">sin</span> α = 3 · λ<sub>2</sub></span>.<br>
+            <span class="math">3 · λ<sub>2</sub> = 4 · 450 nm</span> &nbsp;⇒&nbsp; <span class="math">λ<sub>2</sub> = <span class="frac"><span>4 · 450 nm</span><span>3</span></span> = </span> <span class="ans-chip">600 nm</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Kąt pokrywania się prążków:</strong><br>
+            <span class="math">d = 3 μm = 3000 nm</span>.<br>
+            <span class="math"><span class="rm">sin</span> α = <span class="frac"><span>4 · 450 nm</span><span>3000 nm</span></span> = <span class="frac"><span>1800</span><span>3000</span></span> = 0,6</span> &nbsp;⇒&nbsp; <span class="ans-chip">α ≈ 36,87°</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Liczba prążków na bardzo szerokim ekranie (<span class="math"><span class="rm">sin</span> α &lt; 1</span>):</strong><br>
+            • Dla <span class="math">λ<sub>1</sub> = 450 nm</span>: <span class="math">n<sub>1</sub> &lt; <span class="frac"><span>3000</span><span>450</span></span> ≈ 6,67 ⇒ n<sub>1max</sub> = 6</span> ⇒ <span class="ans-chip">2·6 + 1 = 13 prążków</span><br>
+            • Dla <span class="math">λ<sub>2</sub> = 600 nm</span>: <span class="math">n<sub>2</sub> &lt; <span class="frac"><span>3000</span><span>600</span></span> = 5 ⇒ n<sub>2max</sub> = 4</span> (bo dla <span class="math">n = 5</span> jest <span class="math"><span class="rm">sin</span> α = 1</span>) ⇒ <span class="ans-chip">2·4 + 1 = 9 prążków</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D5 -->
+  <article class="task-card" data-cat="woda" data-kind="trening" data-task="D5">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D5</span>
+        <span class="task-cat">Trening otwarty • Siatka w cieczy (na wzór 3.11)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D5"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Siatka dyfrakcyjna ma <span class="math">400</span> rys na <span class="math">1 mm</span>. W powietrzu po oświetleniu jej światłem monochromatycznym o długości fali <span class="math">λ = 500 nm</span> prążek II rzędu powstaje pod pewnym kątem <span class="math">α</span>. Następnie cały układ (siatkę wraz z ekranem) zanurzono w przezroczystym oleju i okazało się, że teraz <strong>pod tym samym kątem <span class="math">α</span></strong> pojawia się prążek <strong>III rzędu</strong>.</p>
+      <ol type="a">
+        <li>Oblicz długość fali światła w oleju <span class="math">λ<sub>olej</sub></span>.</li>
+        <li>Oblicz współczynnik załamania światła tego oleju <span class="math">n<sub>olej</sub></span> oraz szybkość światła w oleju (<span class="math">c = 3 · 10<sup>8</sup> m/s</span>).</li>
+        <li>Ile wszystkich jasnych prążków powstanie po zanurzeniu w oleju na bardzo szerokim ekranie?</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Długość fali w oleju:</strong><br>
+            W powietrzu dla <span class="math">n = 2</span>: <span class="math">d · <span class="rm">sin</span> α = 2 · λ</span>.<br>
+            W oleju dla tego samego kąta <span class="math">α</span> i rzędu <span class="math">n = 3</span>: <span class="math">d · <span class="rm">sin</span> α = 3 · λ<sub>olej</sub></span>.<br>
+            Stąd <span class="math">3 · λ<sub>olej</sub> = 2 · λ</span> &nbsp;⇒&nbsp; <span class="math">λ<sub>olej</sub> = <span class="frac"><span>2</span><span>3</span></span> · 500 nm ≈ </span> <span class="ans-chip">333,3 nm</span><br>
+            <small style="color:var(--ink-muted)">(Sprawdzenie z danymi siatki: d = 1 mm / 400 = 2500 nm, sin α = 2·500 / 2500 = 0,4, więc λ_olej = 2500·0,4 / 3 = 333,3 nm — wszystko się zgadza!)</small>
+          </div>
+          <div class="sol-step">
+            <strong>b) Współczynnik załamania i szybkość w oleju:</strong><br>
+            <span class="math">n<sub>olej</sub> = <span class="frac"><span>λ</span><span>λ<sub>olej</sub></span></span> = <span class="frac"><span>500</span><span>1000 / 3</span></span> = </span> <span class="ans-chip">1,5</span><br>
+            <span class="math">v<sub>olej</sub> = <span class="frac"><span>c</span><span>n<sub>olej</sub></span></span> = <span class="frac"><span>3 · 10<sup>8</sup> m/s</span><span>1,5</span></span> = </span> <span class="ans-chip">2,0 · 10⁸ m/s</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Liczba prążków w oleju (<span class="math">d = 2500 nm</span>):</strong><br>
+            <span class="math">n &lt; <span class="frac"><span>2500 nm</span><span>333,33 nm</span></span> = 7,5 ⇒ n<sub>max</sub> = 7</span>.<br>
+            Wszystkich prążków: <span class="math">2·7 + 1 = </span> <span class="ans-chip">15 prążków</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D6 -->
+  <article class="task-card" data-cat="woda" data-kind="trening" data-task="D6">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D6</span>
+        <span class="task-cat">Trening otwarty • Akwarium II (na wzór 3.12)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D6"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Zielone światło lasera (<span class="math">λ = 532 nm</span>) pada prostopadle na siatkę dyfrakcyjną <span class="math">S</span> mającą <span class="math">250</span> rys na <span class="math">1 mm</span>, przyklejoną na środku ścianki pustego akwarium. Na przeciwległej ściance (w odległości <span class="math">x = 0,4 m</span> od siatki) przyklejono ekran o całkowitej szerokości <span class="math">0,6 m</span>.</p>
+
+      <div class="lab-panel" style="padding:12px;">
+        <svg viewBox="0 0 680 175" role="img" aria-label="Rzut z góry na akwarium z zadania D6">
+          <rect x="140" y="25" width="180" height="125" fill="rgba(16,185,129,0.08)" stroke="#94a3b8" stroke-width="1.8"/>
+          <line x1="140" y1="25" x2="140" y2="150" stroke="#f8fafc" stroke-width="4"/>
+          <text x="125" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="end">ekran (0,6 m)</text>
+          <line x1="320" y1="74" x2="320" y2="101" stroke="#fbbf24" stroke-width="5"/>
+          <text x="334" y="92" fill="#fbbf24" font-size="12" font-weight="700">S (250 rys/mm)</text>
+          <line x1="470" y1="87.5" x2="320" y2="87.5" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="478" y="91" fill="#4ade80" font-size="12">laser 532 nm</text>
+          <line x1="320" y1="87.5" x2="140" y2="87.5" stroke="#22c55e" stroke-width="1.6" stroke-dasharray="4,4"/>
+          <line x1="320" y1="87.5" x2="140" y2="25" stroke="#34d399" stroke-width="1.8"/>
+          <line x1="320" y1="87.5" x2="140" y2="150" stroke="#34d399" stroke-width="1.8"/>
+          <text x="230" y="166" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">x = 0,4 m</text>
+          <text x="155" y="55" fill="#38bdf8" font-size="11.5">0,3 m</text>
+        </svg>
+      </div>
+
+      <ol type="a">
+        <li>Oblicz stałą siatki w mikrometrach oraz kąt ugięcia <span class="math">α<sub>1</sub></span> prążka I rzędu w pustym akwarium.</li>
+        <li>Oblicz dokładną odległość prążków I rzędu od prążka zerowego na ekranie.</li>
+        <li>Ile wszystkich jasnych prążków zmieści się na ekranie w pustym akwarium?</li>
+        <li>Następnie akwarium wypełniono wodą (<span class="math">v = 2,25 · 10<sup>8</sup> m/s</span>). Oblicz nowy kąt <span class="math">α<sub>1w</sub></span> oraz liczbę wszystkich jasnych prążków widocznych teraz na ekranie.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku (a–d)</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Stała siatki i kąt I rzędu w powietrzu:</strong><br>
+            <span class="math">d = <span class="frac"><span>1 mm</span><span>250</span></span> = </span> <span class="ans-chip">4 μm (4000 nm)</span><br>
+            <span class="math"><span class="rm">sin</span> α<sub>1</sub> = <span class="frac"><span>532 nm</span><span>4000 nm</span></span> = 0,133</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₁ ≈ 7,64°</span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Odległość od prążka zerowego (powietrze):</strong><br>
+            <span class="math">y<sub>1</sub> = x · <span class="rm">tg</span> α<sub>1</sub> = 0,4 m · <span class="rm">tg</span>(7,64°) ≈ 0,0537 m = </span> <span class="ans-chip">5,37 cm</span>
+          </div>
+          <div class="sol-step">
+            <strong>c) Liczba prążków w pustym akwarium:</strong><br>
+            Połowa szerokości ekranu to <span class="math">0,3 m</span>, odległość <span class="math">x = 0,4 m</span> (trójkąt <span class="math">0,3–0,4–0,5 m</span>) ⇒ maksymalny sinus kąta na brzegu ekranu: <span class="math"><span class="rm">sin</span> α<sub>max</sub> = <span class="frac"><span>0,3</span><span>0,5</span></span> = 0,6</span>.<br>
+            <span class="math">n ≤ <span class="frac"><span>4000 · 0,6</span><span>532</span></span> ≈ 4,51 ⇒ n<sub>max</sub> = 4</span>.<br>
+            Wszystkich prążków: <span class="math">2·4 + 1 = </span> <span class="ans-chip">9 prążków</span>
+          </div>
+          <div class="sol-step">
+            <strong>d) Po napełnieniu wodą:</strong><br>
+            <span class="math">λ<sub>w</sub> = 532 nm · <span class="frac"><span>2,25 · 10<sup>8</sup></span><span>3 · 10<sup>8</sup></span></span> = 399 nm</span>.<br>
+            <span class="math"><span class="rm">sin</span> α<sub>1w</sub> = <span class="frac"><span>399</span><span>4000</span></span> = 0,09975</span> &nbsp;⇒&nbsp; <span class="ans-chip">α₁w ≈ 5,72°</span><br>
+            Maksymalny rząd na ekranie (<span class="math"><span class="rm">sin</span> α<sub>max</sub> = 0,6</span>):<br>
+            <span class="math">n ≤ <span class="frac"><span>4000 · 0,6</span><span>399</span></span> ≈ 6,015 ⇒ n<sub>max</sub> = 6</span>.<br>
+            Wszystkich prążków w wodzie: <span class="math">2·6 + 1 = </span> <span class="ans-chip">13 prążków</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D7 -->
+  <article class="task-card" data-cat="warstwy" data-kind="trening" data-task="D7">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D7</span>
+        <span class="task-cat">Trening otwarty • Błonka: wygaszenie! (na wzór 3.13)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D7"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Błonkę mydlaną (<span class="math">n = 1,33</span>) znajdującą się w powietrzu oświetlono prostopadle światłem białym. W świetle odbitym od obu powierzchni błonki zaobserwowano całkowite <strong>wygaszenie</strong> barwy zielonej o długości fali <span class="math">λ = 532 nm</span>.</p>
+      <ol type="a">
+        <li>Wyjaśnij, na której granicy następuje skok fazy przy odbiciu i zapisz warunek <strong>wygaszenia</strong> światła odbitego dla tej błonki.</li>
+        <li>Oblicz najmniejszą niezerową grubość błonki <span class="math">g<sub>1</sub></span> oraz kolejną grubość <span class="math">g<sub>2</sub></span>, dla których światło zielone jest wygaszone.</li>
+      </ol>
+
+      <details class="hint-box">
+        <summary>Podpowiedź wykładowcy (uwaga na odwrotny warunek!)</summary>
+        <div class="details-content">
+          W Zad. 3.13 pytano o <em>wzmocnienie</em> błonki (tam wyszło <span class="math">2ng = (m+1/2)λ</span>). Tutaj pytają o <strong>WYGASZENIE</strong> błonki! Skoro 1 skok fazy już daje przesunięcie o pół fali, to żeby fale się zniosły, droga optyczna <span class="math">2ng</span> musi być <em>całkowitą</em> wielokrotnością <span class="math">λ</span>!
+        </div>
+      </details>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Skoki fazy i warunek wygaszenia:</strong><br>
+            • Górna powierzchnia (powietrze <span class="math">1,00</span> → błonka <span class="math">1,33</span>): skok fazy o <span class="math">π</span> (<span class="math">λ/2</span>).<br>
+            • Dolna powierzchnia (błonka <span class="math">1,33</span> → powietrze <span class="math">1,00</span>): brak skoku fazy.<br>
+            Ponieważ skok fazy sam z siebie odwraca pierwszy promień o pół fali, aby drugi promień go <strong>wygasił</strong>, musi przebyć w błonce pełną liczbę długości fal:<br>
+            <span class="ans-chip"><span class="math">2 · n · g = m · λ</span> &nbsp;dla <span class="math">m = 1, 2, 3…</span></span> <small style="color:var(--ink-muted)">(m = 0 daje g = 0, czyli brak błonki)</small>
+          </div>
+          <div class="sol-step">
+            <strong>b) Najmniejsza niezerowa i kolejna grubość:</strong><br>
+            <span class="math">g = <span class="frac"><span>m · λ</span><span>2 · n</span></span></span><br>
+            • Dla <span class="math">m = 1</span>: <span class="math">g<sub>1</sub> = <span class="frac"><span>532 nm</span><span>2 · 1,33</span></span> = <span class="frac"><span>532 nm</span><span>2,66</span></span> = </span> <span class="ans-chip">200 nm</span><br>
+            • Dla <span class="math">m = 2</span>: <span class="math">g<sub>2</sub> = 2 · g<sub>1</sub> = </span> <span class="ans-chip">400 nm</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- ZADANIE D8 -->
+  <article class="task-card" data-cat="warstwy" data-kind="trening" data-task="D8">
+    <div class="task-head">
+      <div class="task-title-wrap">
+        <span class="task-badge training">Zadanie D8</span>
+        <span class="task-cat">Trening otwarty • Antyrefleks na szkle (na wzór 3.14)</span>
+      </div>
+      <label class="done-toggle"><input type="checkbox" class="task-check" data-id="D8"> Umiem to!</label>
+    </div>
+    <div class="task-body">
+      <p>Na soczewkę ze szkła o współczynniku załamania <span class="math">n<sub>szkła</sub> = 1,52</span> naniesiono cienką warstwę fluorku magnezu (<span class="math">n = 1,38</span>), aby zlikwidować odbicia światła żółtozielonego (<span class="math">λ = 552 nm</span>) padającego prostopadle z powietrza.</p>
+      <ol type="a">
+        <li>Wyjaśnij, dlaczego w tym układzie oba skoki fazy się znoszą, i zapisz warunek wygaszenia światła odbitego.</li>
+        <li>Oblicz minimalną grubość warstwy <span class="math">g<sub>1</sub></span> oraz kolejną grubość <span class="math">g<sub>2</sub></span>, dla których powłoka wygasza światło odbite.</li>
+      </ol>
+
+      <details class="sol-box">
+        <summary>Pokaż rozwiązanie krok po kroku</summary>
+        <div class="details-content">
+          <div class="sol-step">
+            <strong>a) Analiza odbić i warunek wygaszenia:</strong><br>
+            Kolejność współczynników załamania to <span class="math">1,00 &lt; 1,38 &lt; 1,52</span>.<br>
+            Zarówno przy odbiciu powietrze→fluorek magnezu, jak i fluorek magnezu→szkło światło odbija się od ośrodka gęstszego optycznie. Oba promienie doznają więc skoku fazy o <span class="math">π</span> — różnica między nimi z tego tytułu wynosi <span class="math">0</span>.<br>
+            Warunek <strong>wygaszenia</strong> daje więc sama droga optyczna:<br>
+            <span class="ans-chip"><span class="math">2 · n · g = (m + <span class="frac"><span>1</span><span>2</span></span>) · λ</span> &nbsp;⇒&nbsp; <span class="math">g = <span class="frac"><span>(2m + 1) · λ</span><span>4 · n</span></span></span></span>
+          </div>
+          <div class="sol-step">
+            <strong>b) Minimalna i kolejna grubość:</strong><br>
+            • Dla <span class="math">m = 0</span>: <span class="math">g<sub>1</sub> = <span class="frac"><span>552 nm</span><span>4 · 1,38</span></span> = <span class="frac"><span>552 nm</span><span>5,52</span></span> = </span> <span class="ans-chip">100 nm</span><br>
+            • Dla <span class="math">m = 1</span>: <span class="math">g<sub>2</sub> = 3 · g<sub>1</sub> = </span> <span class="ans-chip">300 nm</span>
+          </div>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- CZĘŚĆ III: MINI QUIZ -->
+  <h2 class="section-title" id="quiz"><span class="num">III</span> Szybki test pułapek przed poniedziałkiem (6 pytań)</h2>
+  <section class="card" id="quizContainer">
+    <p style="margin-top:0; color:var(--ink-muted);">Sprawdź, czy nie dasz się złapać na klasycznych haczykach z tego rozdziału.</p>
+    <div id="quizBody"></div>
+    <div id="quizScore" style="font-weight:800; font-size:16px; margin-top:12px;"></div>
+  </section>
+
+  <footer class="footer">
+    Przygotowano na podstawie rozdziału 3 „Dyfrakcja i interferencja światła” (zadania ze zbioru 3.1–3.14 + trening otwarty D1–D8). Działa w 100% offline. Powodzenia w poniedziałek!
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  // --- Helper: Wavelength (nm) to RGB ---
+  function wavelengthToRGB(wl) {
+    let r = 0, g = 0, b = 0;
+    if (wl >= 380 && wl < 440) { r = -(wl - 440) / 60; g = 0; b = 1; }
+    else if (wl >= 440 && wl < 490) { r = 0; g = (wl - 440) / 50; b = 1; }
+    else if (wl >= 490 && wl < 510) { r = 0; g = 1; b = -(wl - 510) / 20; }
+    else if (wl >= 510 && wl < 580) { r = (wl - 510) / 70; g = 1; b = 0; }
+    else if (wl >= 580 && wl < 645) { r = 1; g = -(wl - 645) / 65; b = 0; }
+    else if (wl >= 645 && wl <= 750) { r = 1; g = 0; b = 0; }
+    let factor = 1;
+    if (wl >= 380 && wl < 420) factor = 0.35 + 0.65 * (wl - 380) / 40;
+    else if (wl >= 700 && wl <= 750) factor = 0.35 + 0.65 * (750 - wl) / 50;
+    const R = Math.round(255 * Math.pow(r * factor, 0.8));
+    const G = Math.round(255 * Math.pow(g * factor, 0.8));
+    const B = Math.round(255 * Math.pow(b * factor, 0.8));
+    return `rgb(${R}, ${G}, ${B})`;
+  }
+
+  // --- Progress & LocalStorage ---
+  const STORAGE_KEY = 'opt_ch3_done_v1';
+  let doneSet = new Set();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) doneSet = new Set(JSON.parse(raw));
+  } catch (e) {}
+
+  function saveProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch (e) {}
+    const total = document.querySelectorAll('.task-check').length;
+    const count = doneSet.size;
+    document.getElementById('progressText').textContent = `Opanowane: ${count} / ${total}`;
+    document.getElementById('progressBar').style.width = `${total ? (count / total) * 100 : 0}%`;
+  }
+
+  document.querySelectorAll('.task-check').forEach(chk => {
+    const id = chk.dataset.id;
+    const card = chk.closest('.task-card');
+    if (doneSet.has(id)) {
+      chk.checked = true;
+      card.classList.add('done');
+    }
+    chk.addEventListener('change', () => {
+      if (chk.checked) { doneSet.add(id); card.classList.add('done'); }
+      else { doneSet.delete(id); card.classList.remove('done'); }
+      saveProgress();
+    });
+  });
+  saveProgress();
+
+  // --- Task Filtering & Bulk Expand/Collapse ---
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.task-card').forEach(card => {
+        if (f === 'all') card.classList.remove('hidden');
+        else if (f === 'trening') card.classList.toggle('hidden', card.dataset.kind !== 'trening');
+        else card.classList.toggle('hidden', card.dataset.cat !== f);
+      });
+    });
+  });
+
+  document.getElementById('expandAllBtn').addEventListener('click', () => {
+    document.querySelectorAll('.task-card:not(.hidden) details.sol-box').forEach(d => d.open = true);
+  });
+  document.getElementById('collapseAllBtn').addEventListener('click', () => {
+    document.querySelectorAll('.task-card details').forEach(d => d.open = false);
+  });
+
+  // --- Interactive P/F Tables ---
+  document.querySelectorAll('.pf-table tbody tr').forEach(row => {
+    const ans = row.dataset.ans;
+    const fb = row.querySelector('.pf-feedback');
+    const btns = row.querySelectorAll('.pf-btn');
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btns.forEach(b => b.classList.remove('selected-correct', 'selected-wrong'));
+        const ok = btn.dataset.val === ans;
+        btn.classList.add(ok ? 'selected-correct' : 'selected-wrong');
+        fb.classList.remove('ok', 'err');
+        fb.classList.add('show', ok ? 'ok' : 'err');
+      });
+    });
+  });
+
+  // --- SIMULATOR 1: Grating & Young ---
+  const gCanvas = document.getElementById('gratingCanvas');
+  const gCtx = gCanvas.getContext('2d');
+  const simLambda = document.getElementById('simLambda');
+  const simD = document.getElementById('simD');
+  const simX = document.getElementById('simX');
+  let simMedium = 'air';
+
+  function resizeCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return null;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: rect.width, h: rect.height, ctx };
+  }
+
+  function drawGratingSim() {
+    const info = resizeCanvas(gCanvas);
+    if (!info) return;
+    const { w, h, ctx } = info;
+
+    const lamAir = parseFloat(simLambda.value);
+    const dUm = parseFloat(simD.value);
+    const xM = parseFloat(simX.value);
+    const lamEff = simMedium === 'water' ? lamAir * 0.75 : lamAir;
+    const dNm = dUm * 1000;
+    const rysPerMm = Math.round(1000 / dUm);
+
+    document.getElementById('outLambda').textContent = `${lamAir} nm`;
+    document.getElementById('outD').textContent = `${dUm.toFixed(1)} μm (${rysPerMm} rys/mm)`;
+    document.getElementById('outX').textContent = `${xM.toFixed(2)} m`;
+
+    const sin1 = lamEff / dNm;
+    const nMax = Math.floor(dNm / lamEff - 1e-9);
+    const total = 2 * nMax + 1;
+
+    document.getElementById('roLam').textContent = `${lamEff.toFixed(1)} nm`;
+    document.getElementById('roSin1').textContent = sin1 <= 1 ? sin1.toFixed(4) : 'brak (>1)';
+    document.getElementById('roAng1').textContent = sin1 <= 1 ? `${(Math.asin(sin1) * 180 / Math.PI).toFixed(2)}°` : '—';
+    document.getElementById('roY1').textContent = sin1 < 1 ? `${(xM * Math.tan(Math.asin(sin1)) * 100).toFixed(2)} cm` : '—';
+    document.getElementById('roNmax').textContent = nMax;
+    document.getElementById('roTotal').textContent = total;
+
+    // Background (water tint if in water)
+    ctx.clearRect(0, 0, w, h);
+    if (simMedium === 'water') {
+      ctx.fillStyle = 'rgba(14, 116, 144, 0.20)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('WODA (n = 1,33 • v = 2,25·10⁸ m/s)', 14, 22);
+    } else {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('POWIETRZE (n = 1,00)', 14, 22);
+    }
+
+    const color = wavelengthToRGB(lamAir);
+    const cy = h / 2;
+    const gratingX = Math.max(115, w * 0.22);
+    const screenX = gratingX + (w - gratingX - 65) * (0.32 + 0.65 * ((xM - 0.2) / 1.3));
+    const pxPerMeter = 120;
+
+    // Laser source
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(14, cy - 18, 46, 36);
+    ctx.strokeStyle = '#64748b';
+    ctx.strokeRect(14, cy - 18, 46, 36);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('LASER', 19, cy + 4);
+
+    // Beam to grating
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(60, cy);
+    ctx.lineTo(gratingX, cy);
+    ctx.stroke();
+
+    // Grating plate
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([7, 4]);
+    ctx.beginPath();
+    ctx.moveTo(gratingX, 24);
+    ctx.lineTo(gratingX, h - 24);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Screen
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(screenX, 18, 10, h - 36);
+    ctx.strokeStyle = '#475569';
+    ctx.strokeRect(screenX, 18, 10, h - 36);
+
+    // Draw orders
+    const distPx = screenX - gratingX;
+    for (let n = -nMax; n <= nMax; n++) {
+      const s = (n * lamEff) / dNm;
+      if (Math.abs(s) >= 0.999) continue;
+      const ang = Math.asin(s);
+      const yOffset = Math.tan(ang) * distPx;
+      const py = cy - yOffset;
+
+      // Ray
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = n === 0 ? 0.95 : Math.max(0.28, 0.85 - Math.abs(n) * 0.1);
+      ctx.lineWidth = n === 0 ? 2.6 : 1.6;
+      ctx.beginPath();
+      ctx.moveTo(gratingX, cy);
+      if (py >= 18 && py <= h - 18) {
+        ctx.lineTo(screenX, py);
+      } else {
+        const edgeY = py < 18 ? 18 : h - 18;
+        const t = (edgeY - cy) / (py - cy);
+        ctx.lineTo(gratingX + t * distPx, edgeY);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Spot on screen
+      if (py >= 22 && py <= h - 22) {
+        ctx.save();
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(screenX + 5, py, n === 0 ? 5.5 : 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '11px monospace';
+        ctx.fillText(n === 0 ? '0' : (n > 0 ? `+${n}` : `${n}`), screenX + 16, py + 4);
+      }
+    }
+  }
+
+  [simLambda, simD, simX].forEach(el => el.addEventListener('input', () => {
+    document.querySelectorAll('#symulator-siatki .btn-preset').forEach(b => b.classList.remove('active'));
+    drawGratingSim();
+  }));
+
+  document.getElementById('btnAir').addEventListener('click', () => {
+    simMedium = 'air';
+    document.getElementById('btnAir').classList.add('active');
+    document.getElementById('btnWater').classList.remove('active');
+    drawGratingSim();
+  });
+  document.getElementById('btnWater').addEventListener('click', () => {
+    simMedium = 'water';
+    document.getElementById('btnWater').classList.add('active');
+    document.getElementById('btnAir').classList.remove('active');
+    drawGratingSim();
+  });
+
+  const presets = {
+    z34: { lam: 633, d: 2.5, x: 0.50, med: 'air' },
+    z38: { lam: 590, d: 4.0, x: 0.60, med: 'air' },
+    z310: { lam: 470, d: 2.0, x: 0.50, med: 'air' },
+    z312air: { lam: 633, d: 5.0, x: 0.50, med: 'air' },
+    z312water: { lam: 633, d: 5.0, x: 0.50, med: 'water' }
+  };
+  document.querySelectorAll('#symulator-siatki .btn-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = presets[btn.dataset.preset];
+      if (!p) return;
+      document.querySelectorAll('#symulator-siatki .btn-preset').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      simLambda.value = p.lam;
+      simD.value = p.d;
+      simX.value = p.x;
+      simMedium = p.med;
+      document.getElementById('btnAir').classList.toggle('active', p.med === 'air');
+      document.getElementById('btnWater').classList.toggle('active', p.med === 'water');
+      drawGratingSim();
+    });
+  });
+
+  // --- SIMULATOR 2: Thin Films ---
+  const fCanvas = document.getElementById('filmCanvas');
+  const filmG = document.getElementById('filmG');
+  const filmLam = document.getElementById('filmLam');
+  let filmType = 'soap'; // 'soap' (1 jump, n=1.33) or 'ice' (2 jumps, n=1.3011)
+
+  function drawFilmSim() {
+    const info = resizeCanvas(fCanvas);
+    if (!info) return;
+    const { w, h, ctx } = info;
+
+    const g = parseFloat(filmG.value);
+    const lam = parseFloat(filmLam.value);
+    const n = filmType === 'soap' ? 1.33 : 1.3011;
+    const jumpRad = filmType === 'soap' ? Math.PI : 0; // 1 jump => +pi; 2 jumps => cancel (0)
+
+    document.getElementById('outFilmG').textContent = `${g.toFixed(1)} nm`;
+    document.getElementById('outFilmLam').textContent = `${lam} nm`;
+
+    const optPath = 2 * n * g;
+    const deltaPhi = (2 * Math.PI * optPath / lam) - jumpRad;
+    // Normalize phase diff to [0, 2pi)
+    const modPi = ((deltaPhi / Math.PI) % 2 + 2) % 2; // in multiples of pi
+    const cosHalf = Math.abs(Math.cos(deltaPhi / 2)); // 1 = max constructive, 0 = destructive
+
+    document.getElementById('roFilmOpt').textContent = `${optPath.toFixed(1)} nm`;
+    document.getElementById('roFilmPhase').textContent = `${modPi.toFixed(2)} π`;
+
+    const stateEl = document.getElementById('roFilmState');
+    if (cosHalf > 0.96) {
+      stateEl.textContent = 'MAKS. WZMOCNIENIE';
+      stateEl.style.color = '#34d399';
+    } else if (cosHalf < 0.12) {
+      stateEl.textContent = 'CAŁKOWITE WYGASZENIE';
+      stateEl.style.color = '#f87171';
+    } else {
+      stateEl.textContent = `Częściowe (${Math.round(cosHalf * cosHalf * 100)}%)`;
+      stateEl.style.color = '#fbbf24';
+    }
+
+    ctx.clearRect(0, 0, w, h);
+    const color = wavelengthToRGB(lam);
+    const padL = 135;
+    const plotW = w - padL - 24;
+
+    const rows = [
+      { y: 42, label: 'Promień 1 (góra)', amp: 22, phase: jumpRad, col: '#38bdf8' },
+      { y: 105, label: 'Promień 2 (dół)', amp: 22, phase: 2 * Math.PI * optPath / lam, col: '#a78bfa' },
+      { y: 172, label: 'Fala wypadkowa', amp: 22, sum: true, col: color }
+    ];
+
+    rows.forEach(r => {
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(r.label, 14, r.y + 4);
+
+      // Axis
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, r.y);
+      ctx.lineTo(padL + plotW, r.y);
+      ctx.stroke();
+
+      // Wave
+      ctx.strokeStyle = r.col;
+      ctx.lineWidth = r.sum ? 3.2 : 2;
+      ctx.beginPath();
+      for (let i = 0; i <= plotW; i += 2) {
+        const t = (i / plotW) * 4 * Math.PI;
+        let val;
+        if (r.sum) {
+          val = (Math.sin(t + rows[0].phase) + Math.sin(t + rows[1].phase)) * 0.65;
+        } else {
+          val = Math.sin(t + r.phase);
+        }
+        const py = r.y - val * r.amp;
+        if (i === 0) ctx.moveTo(padL + i, py);
+        else ctx.lineTo(padL + i, py);
+      }
+      ctx.stroke();
+    });
+  }
+
+  [filmG, filmLam].forEach(el => el.addEventListener('input', drawFilmSim));
+
+  document.getElementById('filmSoap').addEventListener('click', () => {
+    filmType = 'soap';
+    document.getElementById('filmSoap').classList.add('active');
+    document.getElementById('filmIce').classList.remove('active');
+    drawFilmSim();
+  });
+  document.getElementById('filmIce').addEventListener('click', () => {
+    filmType = 'ice';
+    document.getElementById('filmIce').classList.add('active');
+    document.getElementById('filmSoap').classList.remove('active');
+    drawFilmSim();
+  });
+
+  document.getElementById('preset313').addEventListener('click', () => {
+    filmType = 'soap';
+    document.getElementById('filmSoap').classList.add('active');
+    document.getElementById('filmIce').classList.remove('active');
+    filmG.value = 110.9;
+    filmLam.value = 590;
+    drawFilmSim();
+  });
+  document.getElementById('preset313b').addEventListener('click', () => {
+    filmType = 'soap';
+    document.getElementById('filmSoap').classList.add('active');
+    document.getElementById('filmIce').classList.remove('active');
+    filmG.value = 332.7;
+    filmLam.value = 590;
+    drawFilmSim();
+  });
+  document.getElementById('preset314').addEventListener('click', () => {
+    filmType = 'ice';
+    document.getElementById('filmIce').classList.add('active');
+    document.getElementById('filmSoap').classList.remove('active');
+    filmG.value = 134.5;
+    filmLam.value = 700;
+    drawFilmSim();
+  });
+
+  // --- MINI QUIZ ---
+  const quizData = [
+    {
+      q: '1. Kiedy dwie fale światła są ze sobą spójne (koherentne)?',
+      opts: [
+        'Gdy mają tę samą prędkość w próżni',
+        'Gdy mają tę samą częstotliwość i stałą w czasie różnicę faz',
+        'Gdy różnica ich faz zmienia się szybko w czasie',
+        'Gdy padają na ekran pod kątem 90°'
+      ],
+      ans: 1,
+      exp: 'Spójność oznacza tę samą częstotliwość i różnicę faz niezależną od czasu (stałą w czasie).'
+    },
+    {
+      q: '2. W zadaniu obliczono odległość y₁ = 3 mm prążka I rzędu od środka. Ile wynosi wzajemna odległość obu prążków I rzędu?',
+      opts: ['1,5 mm', '3 mm', '6 mm', '9 mm'],
+      ans: 2,
+      exp: 'Prążki I rzędu są dwa (po obu stronach prążka 0), więc Δy = 2·y₁ = 6 mm.'
+    },
+    {
+      q: '3. Ze wzoru d / λ wyszło 5,92. Ile maksymalnie jasnych prążków powstanie na bardzo szerokim ekranie?',
+      opts: ['11 prążków', '12 prążków', '13 prążków', '6 prążków'],
+      ans: 0,
+      exp: 'n_max = ⌊5,92⌋ = 5 (ZAWSZE w dół!). Wszystkich prążków jest 2·5 + 1 = 11.'
+    },
+    {
+      q: '4. Na siatkę dyfrakcyjną świecimy niebieskim laserem. Jaki kolor ma prążek zerowy?',
+      opts: ['Biały', 'Czarny', 'Niebieski', 'Tęczowy'],
+      ans: 2,
+      exp: 'Światło lasera jest monochromatyczne (tylko niebieskie), więc prążek zerowy też jest niebieski. Biały byłby tylko dla światła białego!'
+    },
+    {
+      q: '5. Po zalaniu akwarium wodą prążki na ekranie:',
+      opts: [
+        'rozsuwają się na boki i jest ich mniej',
+        'zbliżają się do środka i pojawia się ich więcej',
+        'nie zmieniają położenia',
+        'zmieniają kolor z czerwonego na niebieski'
+      ],
+      ans: 1,
+      exp: 'W wodzie maleje prędkość i długość fali λ_w (częstotliwość i kolor się nie zmieniają!), więc kąty ugięcia maleją — prążki zagęszczają się.'
+    },
+    {
+      q: '6. Kiedy przy odbiciu fali świetlnej od granicy dwóch ośrodków następuje skok fazy o π (pół fali)?',
+      opts: [
+        'Gdy fala odbija się od ośrodka optycznie gęstszego (n_przed < n_za)',
+        'Gdy fala odbija się od ośrodka optycznie rzadszego (n_przed > n_za)',
+        'Zawsze przy każdym odbiciu',
+        'Nigdy, skok fazy nie istnieje'
+      ],
+      ans: 0,
+      exp: 'Skok fazy o π występuje wyłącznie wtedy, gdy światło odbija się od granicy z ośrodkiem o większym współczynniku załamania.'
+    }
+  ];
+
+  const quizBody = document.getElementById('quizBody');
+  const answered = new Map();
+  quizData.forEach((item, idx) => {
+    const box = document.createElement('div');
+    box.className = 'quiz-q';
+    const p = document.createElement('p');
+    p.textContent = item.q;
+    box.appendChild(p);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-opts';
+    const exp = document.createElement('div');
+    exp.className = 'quiz-exp';
+    exp.textContent = item.exp;
+
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        optsDiv.querySelectorAll('.quiz-opt').forEach((b, bIdx) => {
+          b.disabled = true;
+          if (bIdx === item.ans) b.classList.add('correct');
+        });
+        if (oIdx !== item.ans) btn.classList.add('wrong');
+        exp.classList.add('show');
+        answered.set(idx, oIdx === item.ans);
+        const good = [...answered.values()].filter(Boolean).length;
+        document.getElementById('quizScore').textContent = `Wynik testu: ${good} / ${quizData.length} (odpowiedziano na ${answered.size} z ${quizData.length})`;
+      });
+      optsDiv.appendChild(btn);
+    });
+    box.appendChild(optsDiv);
+    box.appendChild(exp);
+    quizBody.appendChild(box);
+  });
+
+  // --- Theme Toggle (Default Dark Mode) ---
+  const THEME_KEY = 'opt_ch3_theme_v1';
+  const themeBtn = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️ Tryb jasny' : '🌙 Tryb ciemny';
+  }
+  let savedTheme = 'dark';
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') savedTheme = t;
+  } catch (e) {}
+  applyTheme(savedTheme);
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  // Initial render + responsive redraw
+  drawGratingSim();
+  drawFilmSim();
+  window.addEventListener('resize', () => {
+    drawGratingSim();
+    drawFilmSim();
+  });
+})();
+</script>
+</body>
+</html>
